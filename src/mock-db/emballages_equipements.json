@@ -22,7 +22,7 @@
     },
     {
       "id": "EMB-03",
-      "designation": "Sachets alimentaires transparents",
+      "designation": "Sachets alimentaires transparents (pain)",
       "unite": "rouleau",
       "stockDepart": 18,
       "recues": 0,
@@ -32,20 +32,50 @@
     },
     {
       "id": "EMB-04",
-      "designation": "Gants jetables hygiène",
-      "unite": "boîte",
+      "designation": "Gants jetables hygiène alimentaire",
+      "unite": "boîte (100u)",
       "stockDepart": 10,
       "recues": 5,
       "utiliseesOuPerdues": 4,
       "stockRestant": 11,
       "quantiteACommander": 0
+    },
+    {
+      "id": "EMB-05",
+      "designation": "Papier cuisson sulfurisé",
+      "unite": "rouleau",
+      "stockDepart": 14,
+      "recues": 4,
+      "utiliseesOuPerdues": 5,
+      "stockRestant": 13,
+      "quantiteACommander": 6
+    },
+    {
+      "id": "EMB-06",
+      "designation": "Produits d'entretien & détergent four",
+      "unite": "bidon (5L)",
+      "stockDepart": 6,
+      "recues": 2,
+      "utiliseesOuPerdues": 2,
+      "stockRestant": 6,
+      "quantiteACommander": 2
+    },
+    {
+      "id": "EMB-07",
+      "designation": "Rubans / étiquettes de scellage sacs",
+      "unite": "rouleau",
+      "stockDepart": 24,
+      "recues": 0,
+      "utiliseesOuPerdues": 8,
+      "stockRestant": 16,
+      "quantiteACommander": 10
     }
   ],
   "equipements": [
     {
       "id": "EQP-01",
       "designation": "Four rotatif à gaz 16 niveaux",
-      "emplacement": "Four Principal",
+      "emplacement": "Four Principal (Ibanda)",
       "quantite": 1,
       "etat": "en_service",
       "intervention": "Révision brûleur prévue en janvier 2027"
@@ -53,15 +83,15 @@
     {
       "id": "EQP-02",
       "designation": "Pétrin spiral 80 kg",
-      "emplacement": "Four Principal",
+      "emplacement": "Four Principal (Ibanda)",
       "quantite": 2,
       "etat": "en_service",
-      "intervention": "Ras"
+      "intervention": "Entretien régulier OK"
     },
     {
       "id": "EQP-03",
       "designation": "Laminoir à pâte feuilletée",
-      "emplacement": "Four Principal",
+      "emplacement": "Four Principal (Ibanda)",
       "quantite": 1,
       "etat": "a_reparer",
       "intervention": "Courroie de tapis usée — remplacement urgent"
@@ -69,26 +99,50 @@
     {
       "id": "EQP-04",
       "designation": "Chambre de pousse contrôlée",
-      "emplacement": "Four Principal",
+      "emplacement": "Four Principal (Ibanda)",
       "quantite": 1,
       "etat": "en_service",
       "intervention": "Vérification thermostat mensuelle"
     },
     {
       "id": "EQP-05",
+      "designation": "Groupe électrogène de secours 25 kVA",
+      "emplacement": "Four Principal (Ibanda)",
+      "quantite": 1,
+      "etat": "en_service",
+      "intervention": "Vidange et contrôle filtre gasoil à prévoir"
+    },
+    {
+      "id": "EQP-06",
       "designation": "Balance électronique 30 kg",
-      "emplacement": "Magasin Central",
+      "emplacement": "Magasin Central — Ibanda",
       "quantite": 2,
       "etat": "en_service",
       "intervention": "Ras"
     },
     {
-      "id": "EQP-06",
+      "id": "EQP-07",
+      "designation": "Bacs alimentaires de transport pain",
+      "emplacement": "Magasin Central — Ibanda",
+      "quantite": 24,
+      "etat": "en_service",
+      "intervention": "2 couvercles à remplacer"
+    },
+    {
+      "id": "EQP-08",
       "designation": "Trancheuse à pain automatique",
-      "emplacement": "Guichet Centre-Ville",
+      "emplacement": "Guichet Place de l'Indépendance",
       "quantite": 1,
       "etat": "hors_service",
       "intervention": "Moteur grillé — devis réparation soumis"
+    },
+    {
+      "id": "EQP-09",
+      "designation": "Vitrine réfrigérée pâtisserie",
+      "emplacement": "Guichet Nyawera",
+      "quantite": 1,
+      "etat": "en_service",
+      "intervention": "Nettoyage condenseur trimestriel"
     }
   ]
 }

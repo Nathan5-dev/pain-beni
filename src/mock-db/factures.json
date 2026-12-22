@@ -1,24 +1,24 @@
 [
   {
     "id": "FAC-2026-001",
-    "numero": "PB-FAC-2026-014",
+    "numero": "PB-BKV-2026-014",
     "date": "2026-12-22",
     "venteId": "VNT-2026-002",
     "guichetId": "GUI-1",
-    "clientNom": "Hôtel Grand Lac",
-    "clientContact": "+243 811 220 330",
+    "clientNom": "Hôtel Résidence Bukavu",
+    "clientContact": "+243 998 110 245",
     "montantTotal": 91000,
-    "emisePar": "Chantal Bahati"
+    "emisePar": "Espérance Nabintu"
   },
   {
     "id": "FAC-2026-002",
-    "numero": "PB-FAC-2026-013",
+    "numero": "PB-BKV-2026-013",
     "date": "2026-12-21",
     "venteId": "VNT-2026-003",
     "guichetId": "GUI-2",
-    "clientNom": "Buffet de la Gare",
-    "clientContact": "buffet.gare@mail.cd",
+    "clientNom": "Restaurant Panorama Nyawera",
+    "clientContact": "+243 997 440 812",
     "montantTotal": 77000,
-    "emisePar": "Patrick Mutombo"
+    "emisePar": "Christian Cishugi"
   }
 ]

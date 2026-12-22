@@ -5,8 +5,8 @@
     "espaceId": "GUI-1",
     "produitId": "PRD-BAG",
     "quantite": 4,
-    "motif": "Baguettes tombées lors de la mise en rayon",
-    "declarePar": "Chantal Bahati"
+    "motif": "Baguettes tombées lors de la mise en vitrine (Place de l'Indépendance)",
+    "declarePar": "Espérance Nabintu"
   },
   {
     "id": "PRT-2026-002",
@@ -14,8 +14,8 @@
     "espaceId": "MAG-1",
     "produitId": "PRD-BEIG",
     "quantite": 12,
-    "motif": "Produits abîmés pendant le refroidissement au dépôt",
-    "declarePar": "Kalala Tshisekedi"
+    "motif": "Produits abîmés pendant le refroidissement au dépôt d'Ibanda",
+    "declarePar": "Jean-Luc Bwija"
   },
   {
     "id": "PRT-2026-003",
@@ -23,7 +23,7 @@
     "espaceId": "GUI-3",
     "produitId": "PRD-CROI",
     "quantite": 3,
-    "motif": "Croissants écrasés en fin de service",
-    "declarePar": "Grâce Mwamba"
+    "motif": "Croissants écrasés en fin de journée au Marché de Kadutu",
+    "declarePar": "Sifa Zawadi"
   }
 ]

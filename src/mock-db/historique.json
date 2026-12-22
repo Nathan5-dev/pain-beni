@@ -5,17 +5,17 @@
     "espaceId": "GUI-1",
     "module": "Demandes (P2)",
     "action": "Validation demande DEM-2026-001",
-    "details": "200 baguettes, 60 croissants, 50 pains ronds.",
-    "auteur": "Chantal Bahati"
+    "details": "200 baguettes, 60 croissants, 50 pains ronds (Place de l'Indépendance).",
+    "auteur": "Espérance Nabintu"
   },
   {
     "id": "HIS-002",
     "date": "2026-12-22T07:50:00",
     "espaceId": "GUI-1",
-    "module": "Réceptions (P4)",
+    "module": "Réceptions (P2)",
     "action": "Réception partielle EXP-2026-001",
     "details": "115 baguettes reçues sur 120 expédiées (5 manquantes), 60 croissants reçus.",
-    "auteur": "Chantal Bahati"
+    "auteur": "Espérance Nabintu"
   },
   {
     "id": "HIS-003",
@@ -24,7 +24,7 @@
     "module": "Demandes (P2)",
     "action": "Annulation demande DEM-2026-005",
     "details": "Erreur de saisie sur la quantité de cakes (40).",
-    "auteur": "Chantal Bahati"
+    "auteur": "Espérance Nabintu"
   },
   {
     "id": "HIS-004",
@@ -32,8 +32,8 @@
     "espaceId": "FOUR-1",
     "module": "Fournées (P3)",
     "action": "Clôture fournée FRN-2026-011",
-    "details": "4 lots Baguette classique — 73,5 kg farine réellement consommés.",
-    "auteur": "Ilunga Mukendi"
+    "details": "4 lots Baguette classique — 73,5 kg farine réellement consommés (Ibanda).",
+    "auteur": "Fidèle Murhula"
   },
   {
     "id": "HIS-005",
@@ -42,16 +42,16 @@
     "module": "Fournées (P3)",
     "action": "Saisie fournée FRN-2026-013",
     "details": "1 lot Pain au chocolat — en attente de saisie magasin.",
-    "auteur": "Ilunga Mukendi"
+    "auteur": "Fidèle Murhula"
   },
   {
     "id": "HIS-006",
     "date": "2026-12-22T07:10:00",
     "espaceId": "MAG-1",
     "module": "Expéditions (P4)",
-    "action": "Expédition EXP-2026-002 vers Guichet Gare",
-    "details": "80 baguettes et 50 beignets sortis du dépôt (en transit).",
-    "auteur": "Kalala Tshisekedi"
+    "action": "Expédition EXP-2026-002 vers Guichet Nyawera",
+    "details": "80 baguettes et 50 beignets sortis du dépôt d'Ibanda (en transit).",
+    "auteur": "Jean-Luc Bwija"
   },
   {
     "id": "HIS-007",
@@ -59,8 +59,8 @@
     "espaceId": "MAG-1",
     "module": "Rapports (P7)",
     "action": "Contrôle et signature RAP-2026-001",
-    "details": "Rapport journalier du 21/12/2026 — Guichet Centre-Ville.",
-    "auteur": "Kalala Tshisekedi"
+    "details": "Rapport journalier du 21/12/2026 — Guichet Place de l'Indépendance.",
+    "auteur": "Jean-Luc Bwija"
   },
   {
     "id": "HIS-008",
@@ -68,8 +68,8 @@
     "espaceId": "MAG-1",
     "module": "Caisse (P8)",
     "action": "Bon de sortie BS-0090",
-    "details": "Carburant triporteur livraisons matinales — 18 000 FC.",
-    "auteur": "Kalala Tshisekedi"
+    "details": "Carburant triporteur livraisons Ibanda–Kadutu — 18 000 FC.",
+    "auteur": "Jean-Luc Bwija"
   },
   {
     "id": "HIS-009",
@@ -78,7 +78,7 @@
     "module": "États de besoin (P15)",
     "action": "Signature état de besoin EB-2026-003",
     "details": "Réapprovisionnement sacs kraft et boîtes pâtissières (200 000 FC).",
-    "auteur": "Mbuyi Kabongo"
+    "auteur": "Emmanuel Cirhuza"
   },
   {
     "id": "HIS-010",
@@ -86,8 +86,8 @@
     "espaceId": "DIRECTION",
     "module": "Approbations (P10)",
     "action": "Approbation sortie exceptionnelle APP-2026-004",
-    "details": "Don 30 pains ronds à l'Orphelinat Saint-Joseph.",
-    "auteur": "Mbuyi Kabongo"
+    "details": "Don 30 pains ronds au Centre d'Accueil d'Ibanda.",
+    "auteur": "Emmanuel Cirhuza"
   },
   {
     "id": "HIS-011",
@@ -95,7 +95,7 @@
     "espaceId": "GUI-2",
     "module": "Demandes (P2)",
     "action": "Validation demande DEM-2026-002",
-    "details": "150 baguettes, 45 pains au chocolat, 100 beignets.",
-    "auteur": "Patrick Mutombo"
+    "details": "150 baguettes, 45 pains au chocolat, 100 beignets (Nyawera).",
+    "auteur": "Christian Cishugi"
   }
 ]

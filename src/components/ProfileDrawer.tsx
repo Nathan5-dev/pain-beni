@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { LogOut, Moon, RotateCcw, Send, Sun } from 'lucide-react';
+import { LogOut, Mail, Moon, Phone, RotateCcw, Send, Sun } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { ROLE_LABELS } from '../utils/rules';
 import { btnPrimary, btnSecondary, inputCls, labelCls, Modal } from './ui/Primitives';
@@ -80,7 +80,7 @@ export function ProfileDrawer({ open, onClose }: { open: boolean; onClose: () =>
               className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-500 hover:text-amber-700 dark:text-zinc-400 dark:hover:text-amber-400 cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" />
-              <span>Réinitialiser les données démo (recharger les JSON initiaux)</span>
+              <span>Réinitialiser les données démo (recharger les JSON de Bukavu)</span>
             </button>
           </div>
         </div>
@@ -89,11 +89,24 @@ export function ProfileDrawer({ open, onClose }: { open: boolean; onClose: () =>
           <div>
             <div className="text-xs font-semibold text-zinc-500 dark:text-zinc-400">Informations du développeur</div>
             <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-1 leading-relaxed">
-              Application PainBeni · Prototype web React &amp; Tailwind CSS avec base de données JSON simulée localement.
-              Pour signaler une anomalie ou suggérer une amélioration, envoyez un retour ci-dessous.
+              PainBeni — Boulangerie multi-guichets · Bukavu, Sud-Kivu (RDC). Application prototype conçue avec React &amp; Tailwind CSS.
             </p>
+            <div className="mt-2.5 space-y-1.5 text-xs">
+              <div className="flex items-center gap-2 text-zinc-800 dark:text-zinc-200">
+                <Phone className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400 shrink-0" />
+                <a href="tel:+243995245899" className="font-mono hover:text-amber-700 dark:hover:text-amber-400 underline underline-offset-2">
+                  +243 99 52 45 899
+                </a>
+              </div>
+              <div className="flex items-center gap-2 text-zinc-800 dark:text-zinc-200">
+                <Mail className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400 shrink-0" />
+                <a href="mailto:nathancirhuza5@gmail.com" className="hover:text-amber-700 dark:hover:text-amber-400 underline underline-offset-2">
+                  nathancirhuza5@gmail.com
+                </a>
+              </div>
+            </div>
           </div>
-          <form onSubmit={handleFeedback} className="space-y-2.5">
+          <form onSubmit={handleFeedback} className="space-y-2.5 pt-2">
             <label htmlFor="dev-feedback" className={labelCls}>
               Envoyer un retour au développeur
             </label>

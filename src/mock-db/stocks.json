@@ -72,8 +72,8 @@
       "matiereId": "MP-FAR",
       "type": "entree",
       "quantite": 250,
-      "motif": "Réception commande farine T55 (5 sacs de 50kg)",
-      "auteur": "Kalala Tshisekedi"
+      "motif": "Réception farine T55 (5 sacs de 50kg — Dépôt Feu Rouge Bukavu)",
+      "auteur": "Jean-Luc Bwija"
     },
     {
       "id": "MVT-02",
@@ -83,7 +83,7 @@
       "type": "sortie",
       "quantite": 85,
       "motif": "Sortie vers le Four Principal — Fournées du matin",
-      "auteur": "Kalala Tshisekedi"
+      "auteur": "Jean-Luc Bwija"
     },
     {
       "id": "MVT-03",
@@ -93,7 +93,7 @@
       "type": "sortie",
       "quantite": 8.5,
       "motif": "Sortie vers le Four Principal — Viennoiseries",
-      "auteur": "Kalala Tshisekedi"
+      "auteur": "Jean-Luc Bwija"
     },
     {
       "id": "MVT-04",
@@ -102,8 +102,8 @@
       "matiereId": "MP-OEU",
       "type": "entree",
       "quantite": 300,
-      "motif": "Achat à crédit 10 plateaux d'œufs frais",
-      "auteur": "Kalala Tshisekedi"
+      "motif": "Achat à crédit 10 plateaux d'œufs frais (Ferme de Kabare)",
+      "auteur": "Jean-Luc Bwija"
     }
   ],
   "corrections": [
@@ -114,9 +114,9 @@
       "typeStock": "produit_fini",
       "articleId": "PRD-BAG",
       "quantiteDelta": -5,
-      "motif": "Recomptage fin de journée — baguettes déformées retirées",
+      "motif": "Recomptage fin de journée — baguettes déformées retirées à Ibanda",
       "statut": "validee",
-      "validePar": "Kalala Tshisekedi"
+      "validePar": "Jean-Luc Bwija"
     }
   ]
 }

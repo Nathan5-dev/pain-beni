@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { Plus, Trash2 } from 'lucide-react';
+import { PackageCheck, Plus, Trash2 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
-import type { Demande, DemandeLigne } from '../../types/painbeni';
+import type { Demande, DemandeLigne, Expedition } from '../../types/painbeni';
 import { formatDateFr } from '../../utils/rules';
 import {
   btnDanger,
@@ -25,7 +25,17 @@ const STATUT_LABEL: Record<Demande['statut'], { label: string; tone: 'neutral' |
 };
 
 export function P2DemandesPage() {
-  const { db, currentUser, getEspaceName, getProduitName, saveDemande, cancelDemande, deleteDemandeBrouillon, allocateDemande } = useApp();
+  const {
+    db,
+    currentUser,
+    getEspaceName,
+    getProduitName,
+    saveDemande,
+    cancelDemande,
+    deleteDemandeBrouillon,
+    allocateDemande,
+    confirmReceptionFromDemande,
+  } = useApp();
   const isGuichet = currentUser?.role === 'guichetier';
   const isMagasin = currentUser?.role === 'magasinier';
 
@@ -39,6 +49,19 @@ export function P2DemandesPage() {
   const [allocModal, setAllocModal] = useState<Demande | null>(null);
   const [allocValues, setAllocValues] = useState<Record<string, number>>({});
   const [statusFilter, setStatusFilter] = useState<'toutes' | Demande['statut']>('toutes');
+
+  // Accuser réception modal (guichetier on P2)
+  const [recModalOpen, setRecModalOpen] = useState(false);
+  const [recDemandeId, setRecDemandeId] = useState('');
+  const [recExpeditionId, setRecExpeditionId] = useState<string | undefined>(undefined);
+  const [recValues, setRecValues] = useState<Record<string, number>>({});
+  const [recComment, setRecComment] = useState('');
+
+  const myActiveDemandes = db.demandes.filter(
+    (d) =>
+      (!isGuichet || d.guichetId === currentUser?.espaceId) &&
+      (d.statut === 'validee' || d.statut === 'partiellement_livree')
+  );
 
   const visibleDemandes = db.demandes
     .filter((d) => (isGuichet ? d.guichetId === currentUser?.espaceId : true))
@@ -82,21 +105,72 @@ export function P2DemandesPage() {
     setAllocModal(dem);
   };
 
+  const getPendingExpeditionsForDemande = (demandeId: string): Expedition[] =>
+    db.expeditions.filter((e) => e.demandeId === demandeId && e.statut === 'en_transit');
+
+  const initReceptionState = (dem: Demande, exp?: Expedition) => {
+    setRecDemandeId(dem.id);
+    const chosenExp = exp ?? getPendingExpeditionsForDemande(dem.id)[0];
+    setRecExpeditionId(chosenExp?.id);
+    const values: Record<string, number> = {};
+    if (chosenExp) {
+      chosenExp.lignes.forEach((l) => {
+        values[l.produitId] = l.quantiteExpediee;
+      });
+    } else {
+      dem.lignes.forEach((l) => {
+        const cible = l.quantiteAllouee > 0 ? l.quantiteAllouee : l.quantiteDemandee;
+        values[l.produitId] = Math.max(0, cible - l.quantiteRecue);
+      });
+    }
+    setRecValues(values);
+    setRecComment('');
+  };
+
+  const openReceptionModal = (dem?: Demande) => {
+    const target = dem ?? myActiveDemandes[0];
+    if (!target) return;
+    initReceptionState(target);
+    setRecModalOpen(true);
+  };
+
+  const selectedRecDem = db.demandes.find((d) => d.id === recDemandeId);
+  const selectedRecExps = selectedRecDem ? getPendingExpeditionsForDemande(selectedRecDem.id) : [];
+  const activeExp = recExpeditionId ? selectedRecExps.find((e) => e.id === recExpeditionId) : undefined;
+
+  const handleConfirmReception = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!selectedRecDem) return;
+    confirmReceptionFromDemande(selectedRecDem.id, recValues, recComment, activeExp?.id);
+    setRecModalOpen(false);
+  };
+
   return (
     <div className="space-y-6">
       <PageHeader
         title="Demandes de produits"
         description={
           isGuichet
-            ? 'Préparez la demande matinale de votre guichet. Une demande reste modifiable en brouillon ; une fois validée, elle ne peut plus être modifiée mais peut être annulée.'
+            ? 'Préparez la demande matinale de votre guichet et accusez réception des produits livrés sur vos demandes en cours pour les ajouter à votre stock.'
             : 'Examinez les demandes des guichets et répartissez les quantités à livrer selon la disponibilité des stocks.'
         }
         actions={
           isGuichet && (
-            <button type="button" onClick={openNew} className={btnPrimary}>
-              <Plus className="w-4 h-4" />
-              <span>Nouvelle demande</span>
-            </button>
+            <>
+              <button
+                type="button"
+                disabled={myActiveDemandes.length === 0}
+                onClick={() => openReceptionModal()}
+                className={btnSecondary}
+              >
+                <PackageCheck className="w-4 h-4" />
+                <span>Accuser réception</span>
+              </button>
+              <button type="button" onClick={openNew} className={btnPrimary}>
+                <Plus className="w-4 h-4" />
+                <span>Nouvelle demande</span>
+              </button>
+            </>
           )
         }
       />
@@ -223,6 +297,8 @@ export function P2DemandesPage() {
         <div className="space-y-3">
           {visibleDemandes.map((dem) => {
             const st = STATUT_LABEL[dem.statut];
+            const pendingExps = getPendingExpeditionsForDemande(dem.id);
+            const isInProgress = dem.statut === 'validee' || dem.statut === 'partiellement_livree';
             return (
               <div
                 key={dem.id}
@@ -238,6 +314,15 @@ export function P2DemandesPage() {
                       </span>
                       <span className="text-zinc-400">·</span>
                       <StatusText label={st.label} tone={st.tone} />
+                      {pendingExps.length > 0 && (
+                        <>
+                          <span className="text-zinc-400">·</span>
+                          <StatusText
+                            label={`${pendingExps.length} livraison(s) en transit`}
+                            tone="amber"
+                          />
+                        </>
+                      )}
                     </div>
                     <div className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
                       {formatDateFr(dem.date)} · Demandé par {dem.creePar}
@@ -255,12 +340,22 @@ export function P2DemandesPage() {
                         </button>
                       </>
                     )}
-                    {isGuichet && (dem.statut === 'validee' || dem.statut === 'partiellement_livree') && (
-                      <button type="button" onClick={() => cancelDemande(dem.id)} className={btnDanger}>
-                        Annuler la demande
-                      </button>
+                    {isGuichet && isInProgress && (
+                      <>
+                        <button
+                          type="button"
+                          onClick={() => openReceptionModal(dem)}
+                          className={btnPrimary}
+                        >
+                          <PackageCheck className="w-4 h-4" />
+                          <span>Accuser réception</span>
+                        </button>
+                        <button type="button" onClick={() => cancelDemande(dem.id)} className={btnDanger}>
+                          Annuler la demande
+                        </button>
+                      </>
                     )}
-                    {isMagasin && (dem.statut === 'validee' || dem.statut === 'partiellement_livree') && (
+                    {isMagasin && isInProgress && (
                       <button type="button" onClick={() => openAllocation(dem)} className={btnPrimary}>
                         Répartir les quantités
                       </button>
@@ -307,6 +402,135 @@ export function P2DemandesPage() {
           })}
         </div>
       )}
+
+      {/* Accuser réception modal (Guichetier) */}
+      <Modal
+        open={recModalOpen}
+        onClose={() => setRecModalOpen(false)}
+        title="Accuser réception d'une demande en cours"
+      >
+        <form onSubmit={handleConfirmReception} className="space-y-4">
+          <p className="text-xs text-zinc-600 dark:text-zinc-400">
+            Sélectionnez la demande en cours concernée et indiquez les quantités effectivement reçues.
+            Elles seront immédiatement ajoutées au stock de <strong>{getEspaceName(currentUser?.espaceId ?? null)}</strong> sans nouvelle déduction au dépôt.
+          </p>
+
+          <div className="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label htmlFor="rec-demande" className={labelCls}>
+                Demande en cours
+              </label>
+              <select
+                id="rec-demande"
+                value={recDemandeId}
+                onChange={(e) => {
+                  const nextDem = db.demandes.find((d) => d.id === e.target.value);
+                  if (nextDem) initReceptionState(nextDem);
+                }}
+                className={inputCls}
+              >
+                {myActiveDemandes.map((d) => (
+                  <option key={d.id} value={d.id}>
+                    {d.id} — {formatDateFr(d.date)} ({STATUT_LABEL[d.statut].label})
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            {selectedRecExps.length > 0 && (
+              <div>
+                <label htmlFor="rec-exp" className={labelCls}>
+                  Expédition en transit liée
+                </label>
+                <select
+                  id="rec-exp"
+                  value={recExpeditionId ?? ''}
+                  onChange={(e) => {
+                    if (!selectedRecDem) return;
+                    const chosen = selectedRecExps.find((x) => x.id === e.target.value);
+                    initReceptionState(selectedRecDem, chosen);
+                  }}
+                  className={inputCls}
+                >
+                  {selectedRecExps.map((e) => (
+                    <option key={e.id} value={e.id}>
+                      {e.id} ({formatDateFr(e.date)})
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
+          </div>
+
+          {selectedRecDem && (
+            <div className="space-y-2.5 pt-2 border-t border-[#EFEFEB] dark:border-[#232832]">
+              <div className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                Produits reçus ({activeExp ? `selon l'expédition ${activeExp.id}` : 'sur le reste à livrer'})
+              </div>
+              {(activeExp ? activeExp.lignes : selectedRecDem.lignes).map((line) => {
+                const refQty = 'quantiteExpediee' in line && activeExp
+                  ? line.quantiteExpediee
+                  : Math.max(
+                      0,
+                      (('quantiteAllouee' in line && line.quantiteAllouee > 0 ? line.quantiteAllouee : ('quantiteDemandee' in line ? line.quantiteDemandee : 0)) -
+                        ('quantiteRecue' in line && line.quantiteRecue ? line.quantiteRecue : 0))
+                    );
+                return (
+                  <div key={line.produitId} className="grid grid-cols-12 gap-3 items-center">
+                    <div className="col-span-7">
+                      <div className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                        {getProduitName(line.produitId)}
+                      </div>
+                      <div className="text-xs text-zinc-500">
+                        {activeExp ? 'Quantité expédiée' : 'Reste attendu'} :{' '}
+                        <span className="font-mono tabular-nums">{refQty}</span>
+                      </div>
+                    </div>
+                    <div className="col-span-5">
+                      <label className={labelCls}>Quantité reçue</label>
+                      <input
+                        type="number"
+                        min={0}
+                        value={recValues[line.produitId] ?? 0}
+                        onChange={(e) =>
+                          setRecValues((prev) => ({
+                            ...prev,
+                            [line.produitId]: Math.max(0, Number(e.target.value)),
+                          }))
+                        }
+                        className={`${inputCls} tabular-nums`}
+                      />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+
+          <div>
+            <label htmlFor="rec-comment" className={labelCls}>
+              Observation / Écart constaté
+            </label>
+            <textarea
+              id="rec-comment"
+              rows={2}
+              value={recComment}
+              onChange={(e) => setRecComment(e.target.value)}
+              placeholder="Ex. Livraison conforme, ou quantité manquante à signaler..."
+              className={inputCls}
+            />
+          </div>
+
+          <div className="flex justify-end gap-2 pt-2">
+            <button type="button" onClick={() => setRecModalOpen(false)} className={btnSecondary}>
+              Annuler
+            </button>
+            <button type="submit" className={btnPrimary}>
+              Confirmer la réception
+            </button>
+          </div>
+        </form>
+      </Modal>
 
       {/* Allocation Modal for Magasin */}
       <Modal

@@ -4,52 +4,52 @@
     "code": "FR-01",
     "nom": "Four Principal",
     "type": "four",
-    "adresse": "Site de production central — Zone Industrielle",
+    "adresse": "Quartier Industriel, Commune d'Ibanda, Bukavu",
     "dateCreation": "2026-01-05",
     "actif": true
   },
   {
     "id": "MAG-1",
     "code": "MG-01",
-    "nom": "Magasin Central",
+    "nom": "Magasin Central — Ibanda",
     "type": "magasin",
-    "adresse": "Dépôt central — Avenue de la Boulangerie 14",
+    "adresse": "Avenue Patrice Emery Lumumba, n° 48, Ibanda, Bukavu",
     "dateCreation": "2026-01-05",
     "actif": true
   },
   {
     "id": "GUI-1",
     "code": "GC-01",
-    "nom": "Guichet Centre-Ville",
+    "nom": "Guichet Place de l'Indépendance",
     "type": "guichet",
-    "adresse": "Boulevard Lumumba 42",
+    "adresse": "Place de l'Indépendance, Ibanda, Bukavu",
     "dateCreation": "2026-01-08",
     "actif": true
   },
   {
     "id": "GUI-2",
     "code": "GC-02",
-    "nom": "Guichet Gare",
+    "nom": "Guichet Nyawera",
     "type": "guichet",
-    "adresse": "Place de la Gare 7",
+    "adresse": "Carrefour de Nyawera, Commune d'Ibanda, Bukavu",
     "dateCreation": "2026-01-12",
     "actif": true
   },
   {
     "id": "GUI-3",
     "code": "GC-03",
-    "nom": "Guichet Marché",
+    "nom": "Guichet Marché de Kadutu",
     "type": "guichet",
-    "adresse": "Entrée Nord du Grand Marché",
+    "adresse": "Entrée Principale du Marché Central de Kadutu, Bukavu",
     "dateCreation": "2026-02-01",
     "actif": true
   },
   {
     "id": "GUI-4",
     "code": "GC-04",
-    "nom": "Guichet Université",
+    "nom": "Guichet Muhumba — ISP",
     "type": "guichet",
-    "adresse": "Avenue du Campus 18",
+    "adresse": "Avenue du Lac, Muhumba (près de l'ISP Bukavu), Ibanda",
     "dateCreation": "2026-02-14",
     "actif": true
   }

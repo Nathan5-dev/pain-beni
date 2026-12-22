@@ -16,14 +16,14 @@
     "paiements": [
       { "date": "2026-12-22", "montant": 147500, "mode": "Espèces" }
     ],
-    "saisiPar": "Chantal Bahati"
+    "saisiPar": "Espérance Nabintu"
   },
   {
     "id": "VNT-2026-002",
     "date": "2026-12-22",
     "guichetId": "GUI-1",
     "typePaiement": "credit",
-    "clientNom": "Hôtel Grand Lac",
+    "clientNom": "Hôtel Résidence Bukavu",
     "lignes": [
       { "produitId": "PRD-BAG", "quantite": 40, "prixUnitaire": 1000 },
       { "produitId": "PRD-CROI", "quantite": 20, "prixUnitaire": 1500 },
@@ -35,14 +35,14 @@
     "paiements": [
       { "date": "2026-12-22", "montant": 40000, "mode": "Espèces" }
     ],
-    "saisiPar": "Chantal Bahati"
+    "saisiPar": "Espérance Nabintu"
   },
   {
     "id": "VNT-2026-003",
     "date": "2026-12-21",
     "guichetId": "GUI-2",
     "typePaiement": "credit",
-    "clientNom": "Buffet de la Gare",
+    "clientNom": "Restaurant Panorama Nyawera",
     "lignes": [
       { "produitId": "PRD-BAG", "quantite": 50, "prixUnitaire": 1000 },
       { "produitId": "PRD-CHOC", "quantite": 15, "prixUnitaire": 1800 }
@@ -51,14 +51,14 @@
     "montantPaye": 0,
     "statut": "impayee",
     "paiements": [],
-    "saisiPar": "Patrick Mutombo"
+    "saisiPar": "Christian Cishugi"
   },
   {
     "id": "VNT-2026-004",
     "date": "2026-12-21",
     "guichetId": "GUI-4",
     "typePaiement": "comptant",
-    "clientNom": "Ventes comptoir journée",
+    "clientNom": "Ventes comptoir Muhumba — ISP",
     "lignes": [
       { "produitId": "PRD-COMP", "quantite": 18, "prixUnitaire": 2000 },
       { "produitId": "PRD-BEIG", "quantite": 60, "prixUnitaire": 500 },
@@ -70,6 +70,6 @@
     "paiements": [
       { "date": "2026-12-21", "montant": 81000, "mode": "Espèces" }
     ],
-    "saisiPar": "Jonas Nsimba"
+    "saisiPar": "Amani Bisimwa"
   }
 ]

@@ -5,11 +5,11 @@
     "date": "2026-12-21",
     "type": "entree",
     "categorie": "Versement recette guichet",
-    "libelle": "Versement recette journalière — Guichet Université",
-    "beneficiaireOuSource": "Jonas Nsimba (Guichet Université)",
+    "libelle": "Versement recette journalière — Guichet Muhumba — ISP",
+    "beneficiaireOuSource": "Amani Bisimwa (Guichet Muhumba — ISP)",
     "montant": 81000,
     "mode": "Espèces",
-    "saisiPar": "Kalala Tshisekedi"
+    "saisiPar": "Jean-Luc Bwija"
   },
   {
     "id": "BSC-2026-001",
@@ -17,11 +17,11 @@
     "date": "2026-12-22",
     "type": "sortie",
     "categorie": "Achat matières premières",
-    "libelle": "Achat urgent levure sèche et sel raffiné",
-    "beneficiaireOuSource": "Dépôt Alimentaire Kivu",
+    "libelle": "Achat urgent levure sèche et sel raffiné (Marché de Kadutu)",
+    "beneficiaireOuSource": "Éts. Kivu Distribution, Bukavu",
     "montant": 45000,
     "mode": "Espèces",
-    "saisiPar": "Kalala Tshisekedi"
+    "saisiPar": "Jean-Luc Bwija"
   },
   {
     "id": "BSC-2026-002",
@@ -29,11 +29,11 @@
     "date": "2026-12-22",
     "type": "sortie",
     "categorie": "Transport et livraison",
-    "libelle": "Carburant triporteur livraisons matinales",
-    "beneficiaireOuSource": "Station Total Boulevard",
+    "libelle": "Carburant moto/triporteur livraisons Ibanda–Kadutu",
+    "beneficiaireOuSource": "Station Engen Nyawera, Bukavu",
     "montant": 18000,
     "mode": "Espèces",
-    "saisiPar": "Kalala Tshisekedi"
+    "saisiPar": "Jean-Luc Bwija"
   },
   {
     "id": "BEC-2026-002",
@@ -41,10 +41,10 @@
     "date": "2026-12-20",
     "type": "entree",
     "categorie": "Apport propriétaire",
-    "libelle": "Apport trésorerie pour approvisionnement farine",
-    "beneficiaireOuSource": "Mbuyi Kabongo",
+    "libelle": "Apport trésorerie pour approvisionnement farine T55",
+    "beneficiaireOuSource": "Emmanuel Cirhuza",
     "montant": 500000,
     "mode": "Espèces",
-    "saisiPar": "Kalala Tshisekedi"
+    "saisiPar": "Jean-Luc Bwija"
   }
 ]

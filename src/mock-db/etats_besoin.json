@@ -3,8 +3,8 @@
     "id": "EB-2026-001",
     "date": "2026-12-22",
     "espaceId": "GUI-1",
-    "emetteur": "Chantal Bahati",
-    "titre": "Remplacement trancheuse et petits matériels comptoir",
+    "emetteur": "Espérance Nabintu",
+    "titre": "Remplacement trancheuse et petits matériels comptoir (Indépendance)",
     "statut": "en_attente",
     "elements": [
       { "designation": "Réparation moteur trancheuse automatique", "quantite": 1, "prixUnitaire": 185000 },
@@ -20,8 +20,8 @@
     "id": "EB-2026-002",
     "date": "2026-12-22",
     "espaceId": "FOUR-1",
-    "emetteur": "Ilunga Mukendi",
-    "titre": "Maintenance laminoir et tabliers de production",
+    "emetteur": "Fidèle Murhula",
+    "titre": "Maintenance laminoir et tabliers de production (Ibanda)",
     "statut": "en_attente",
     "elements": [
       { "designation": "Courroie de tapis laminoir", "quantite": 1, "prixUnitaire": 95000 },
@@ -37,16 +37,16 @@
     "id": "EB-2026-003",
     "date": "2026-12-21",
     "espaceId": "MAG-1",
-    "emetteur": "Kalala Tshisekedi",
-    "titre": "Réapprovisionnement sacs kraft et boîtes pâtissières",
+    "emetteur": "Jean-Luc Bwija",
+    "titre": "Réapprovisionnement sacs kraft et boîtes pâtissières (Bukavu)",
     "statut": "signe",
     "elements": [
       { "designation": "Sacs papier kraft baguette (paquet 100u)", "quantite": 20, "prixUnitaire": 6000 },
       { "designation": "Boîtes pâtissières carton", "quantite": 100, "prixUnitaire": 800 }
     ],
     "prixTotal": 200000,
-    "signePar": "Mbuyi Kabongo",
+    "signePar": "Emmanuel Cirhuza",
     "dateSignature": "2026-12-21T16:10:00",
-    "commentaire": "Approuvé — priorité livraisons de fin d'année."
+    "commentaire": "Approuvé — priorité livraisons de fin d'année à Bukavu."
   }
 ]

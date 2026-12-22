@@ -6,13 +6,13 @@
     "magasinId": "MAG-1",
     "guichetId": "GUI-1",
     "statut": "recue_partielle",
-    "expediePar": "Kalala Tshisekedi",
-    "recuPar": "Chantal Bahati",
+    "expediePar": "Jean-Luc Bwija",
+    "recuPar": "Espérance Nabintu",
     "lignes": [
       { "produitId": "PRD-BAG", "quantiteExpediee": 120, "quantiteRecue": 115, "ecart": -5 },
       { "produitId": "PRD-CROI", "quantiteExpediee": 60, "quantiteRecue": 60, "ecart": 0 }
     ],
-    "commentaireEcart": "5 baguettes écrasées/manquantes constatées à l'ouverture du bac n°2."
+    "commentaireEcart": "5 baguettes écrasées lors du transport Avenue Lumumba — bac n°2."
   },
   {
     "id": "EXP-2026-002",
@@ -21,7 +21,7 @@
     "magasinId": "MAG-1",
     "guichetId": "GUI-2",
     "statut": "en_transit",
-    "expediePar": "Kalala Tshisekedi",
+    "expediePar": "Jean-Luc Bwija",
     "recuPar": null,
     "lignes": [
       { "produitId": "PRD-BAG", "quantiteExpediee": 80, "quantiteRecue": null, "ecart": 0 },
@@ -36,12 +36,27 @@
     "magasinId": "MAG-1",
     "guichetId": "GUI-4",
     "statut": "recue",
-    "expediePar": "Kalala Tshisekedi",
-    "recuPar": "Jonas Nsimba",
+    "expediePar": "Jean-Luc Bwija",
+    "recuPar": "Amani Bisimwa",
     "lignes": [
       { "produitId": "PRD-COMP", "quantiteExpediee": 35, "quantiteRecue": 35, "ecart": 0 },
       { "produitId": "PRD-BRIO", "quantiteExpediee": 20, "quantiteRecue": 20, "ecart": 0 }
     ],
-    "commentaireEcart": "Livraison conforme."
+    "commentaireEcart": "Livraison conforme à Muhumba."
+  },
+  {
+    "id": "EXP-2026-004",
+    "date": "2026-12-22",
+    "demandeId": "DEM-2026-001",
+    "magasinId": "MAG-1",
+    "guichetId": "GUI-1",
+    "statut": "en_transit",
+    "expediePar": "Jean-Luc Bwija",
+    "recuPar": null,
+    "lignes": [
+      { "produitId": "PRD-BAG", "quantiteExpediee": 60, "quantiteRecue": null, "ecart": 0 },
+      { "produitId": "PRD-ROND", "quantiteExpediee": 45, "quantiteRecue": null, "ecart": 0 }
+    ],
+    "commentaireEcart": ""
   }
 ]

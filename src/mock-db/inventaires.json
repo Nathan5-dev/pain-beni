@@ -2,31 +2,51 @@
   {
     "id": "INV-2026-001",
     "date": "2026-12-21",
-    "etabliPar": "Kalala Tshisekedi",
+    "etabliPar": "Jean-Luc Bwija",
     "magasinId": "MAG-1",
     "statut": "en_attente",
     "rubriquesSelectionnees": ["A", "B", "C", "D"],
     "lignesA": [
       { "designation": "Farine de blé T55", "unite": "kg", "stockDepart": 540, "entrees": 250, "consommeesOuPerdues": 150, "stockRestant": 640, "quantiteACommander": 100 },
       { "designation": "Sucre blanc fin", "unite": "kg", "stockDepart": 135, "entrees": 0, "consommeesOuPerdues": 17, "stockRestant": 118, "quantiteACommander": 0 },
-      { "designation": "Beurre de tourage", "unite": "kg", "stockDepart": 38, "entrees": 0, "consommeesOuPerdues": 9, "stockRestant": 29, "quantiteACommander": 15 }
+      { "designation": "Huile végétale", "unite": "L", "stockDepart": 80, "entrees": 0, "consommeesOuPerdues": 12, "stockRestant": 68, "quantiteACommander": 0 },
+      { "designation": "Levure boulangère sèche", "unite": "kg", "stockDepart": 18, "entrees": 0, "consommeesOuPerdues": 3.5, "stockRestant": 14.5, "quantiteACommander": 5 },
+      { "designation": "Sel raffiné", "unite": "kg", "stockDepart": 46, "entrees": 0, "consommeesOuPerdues": 4, "stockRestant": 42, "quantiteACommander": 0 },
+      { "designation": "Beurre de tourage", "unite": "kg", "stockDepart": 38, "entrees": 0, "consommeesOuPerdues": 9, "stockRestant": 29, "quantiteACommander": 15 },
+      { "designation": "Lait en poudre", "unite": "kg", "stockDepart": 22, "entrees": 0, "consommeesOuPerdues": 4, "stockRestant": 18, "quantiteACommander": 0 },
+      { "designation": "Œufs frais", "unite": "pièce", "stockDepart": 120, "entrees": 300, "consommeesOuPerdues": 80, "stockRestant": 340, "quantiteACommander": 0 },
+      { "designation": "Bâtons de chocolat", "unite": "kg", "stockDepart": 14, "entrees": 0, "consommeesOuPerdues": 3, "stockRestant": 11, "quantiteACommander": 5 }
     ],
-    "observationA": "Prévoir une livraison de farine avant fin de semaine.",
+    "observationA": "Prévoir une livraison de farine depuis le dépôt Feu Rouge avant fin de semaine.",
     "lignesB": [
-      { "designation": "Baguette classique", "stockMagasin": 420, "produites": 395, "expediees": 200, "enTransit": 80, "recues": 115, "venduesOuPerdues": 84, "stockRestantTotal": 950, "quantiteAProduire": 400 },
-      { "designation": "Croissant au beurre", "stockMagasin": 160, "produites": 158, "expediees": 60, "enTransit": 0, "recues": 60, "venduesOuPerdues": 25, "stockRestantTotal": 337, "quantiteAProduire": 120 }
+      { "designation": "Baguette classique", "stockMagasin": 420, "produites": 395, "expediees": 260, "enTransit": 140, "recues": 115, "venduesOuPerdues": 84, "stockRestantTotal": 950, "quantiteAProduire": 400 },
+      { "designation": "Pain rond 500g", "stockMagasin": 180, "produites": 120, "expediees": 45, "enTransit": 45, "recues": 0, "venduesOuPerdues": 20, "stockRestantTotal": 407, "quantiteAProduire": 120 },
+      { "designation": "Pain complet", "stockMagasin": 95, "produites": 60, "expediees": 35, "enTransit": 0, "recues": 35, "venduesOuPerdues": 18, "stockRestantTotal": 193, "quantiteAProduire": 40 },
+      { "designation": "Croissant au beurre", "stockMagasin": 160, "produites": 158, "expediees": 60, "enTransit": 0, "recues": 60, "venduesOuPerdues": 25, "stockRestantTotal": 337, "quantiteAProduire": 120 },
+      { "designation": "Pain au chocolat", "stockMagasin": 120, "produites": 80, "expediees": 0, "enTransit": 0, "recues": 0, "venduesOuPerdues": 15, "stockRestantTotal": 252, "quantiteAProduire": 80 },
+      { "designation": "Brioche tressée", "stockMagasin": 48, "produites": 30, "expediees": 20, "enTransit": 0, "recues": 20, "venduesOuPerdues": 6, "stockRestantTotal": 102, "quantiteAProduire": 30 },
+      { "designation": "Beignet sucré", "stockMagasin": 260, "produites": 200, "expediees": 50, "enTransit": 50, "recues": 0, "venduesOuPerdues": 72, "stockRestantTotal": 625, "quantiteAProduire": 150 },
+      { "designation": "Cake vanille", "stockMagasin": 24, "produites": 16, "expediees": 0, "enTransit": 0, "recues": 0, "venduesOuPerdues": 3, "stockRestantTotal": 50, "quantiteAProduire": 12 }
     ],
-    "observationB": "Écart de 5 baguettes signalé sur EXP-2026-001.",
+    "observationB": "Écart de 5 baguettes signalé sur EXP-2026-001 (Avenue Lumumba).",
     "lignesC": [
       { "designation": "Sacs papier kraft baguette", "unite": "paquet (100u)", "stockDepart": 42, "recues": 20, "utiliseesOuPerdues": 14, "stockRestant": 48, "quantiteACommander": 10 },
-      { "designation": "Boîtes pâtissières carton", "unite": "pièce", "stockDepart": 180, "recues": 50, "utiliseesOuPerdues": 62, "stockRestant": 168, "quantiteACommander": 100 }
+      { "designation": "Boîtes pâtissières carton", "unite": "pièce", "stockDepart": 180, "recues": 50, "utiliseesOuPerdues": 62, "stockRestant": 168, "quantiteACommander": 100 },
+      { "designation": "Sachets alimentaires transparents (pain)", "unite": "rouleau", "stockDepart": 18, "recues": 0, "utiliseesOuPerdues": 6, "stockRestant": 12, "quantiteACommander": 12 },
+      { "designation": "Gants jetables hygiène alimentaire", "unite": "boîte (100u)", "stockDepart": 10, "recues": 5, "utiliseesOuPerdues": 4, "stockRestant": 11, "quantiteACommander": 0 },
+      { "designation": "Papier cuisson sulfurisé", "unite": "rouleau", "stockDepart": 14, "recues": 4, "utiliseesOuPerdues": 5, "stockRestant": 13, "quantiteACommander": 6 },
+      { "designation": "Produits d'entretien & détergent four", "unite": "bidon (5L)", "stockDepart": 6, "recues": 2, "utiliseesOuPerdues": 2, "stockRestant": 6, "quantiteACommander": 2 }
     ],
-    "observationC": "Stock de boîtes pâtissières à renforcer avant les fêtes.",
+    "observationC": "Renforcer les boîtes pâtissières et sachets alimentaires avant les fêtes de fin d'année.",
     "lignesD": [
-      { "designation": "Four rotatif à gaz 16 niveaux", "emplacement": "Four Principal", "quantite": 1, "etat": "en_service", "intervention": "Révision brûleur prévue" },
-      { "designation": "Laminoir à pâte feuilletée", "emplacement": "Four Principal", "quantite": 1, "etat": "a_reparer", "intervention": "Remplacement courroie urgent" },
-      { "designation": "Trancheuse à pain automatique", "emplacement": "Guichet Centre-Ville", "quantite": 1, "etat": "hors_service", "intervention": "Moteur grillé — devis transmis" }
+      { "designation": "Four rotatif à gaz 16 niveaux", "emplacement": "Four Principal (Ibanda)", "quantite": 1, "etat": "en_service", "intervention": "Révision brûleur prévue" },
+      { "designation": "Pétrin spiral 80 kg", "emplacement": "Four Principal (Ibanda)", "quantite": 2, "etat": "en_service", "intervention": "Ras" },
+      { "designation": "Laminoir à pâte feuilletée", "emplacement": "Four Principal (Ibanda)", "quantite": 1, "etat": "a_reparer", "intervention": "Remplacement courroie urgent" },
+      { "designation": "Groupe électrogène de secours 25 kVA", "emplacement": "Four Principal (Ibanda)", "quantite": 1, "etat": "en_service", "intervention": "Vidange et contrôle filtre gasoil" },
+      { "designation": "Balance électronique 30 kg", "emplacement": "Magasin Central — Ibanda", "quantite": 2, "etat": "en_service", "intervention": "Ras" },
+      { "designation": "Trancheuse à pain automatique", "emplacement": "Guichet Place de l'Indépendance", "quantite": 1, "etat": "hors_service", "intervention": "Moteur grillé — devis transmis" },
+      { "designation": "Vitrine réfrigérée pâtisserie", "emplacement": "Guichet Nyawera", "quantite": 1, "etat": "en_service", "intervention": "Nettoyage condenseur" }
     ],
-    "observationD": "Priorité réparation laminoir pour ne pas ralentir les viennoiseries."
+    "observationD": "Priorité réparation laminoir (Ibanda) et moteur trancheuse (Place de l'Indépendance)."
   }
 ]

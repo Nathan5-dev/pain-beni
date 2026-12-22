@@ -16,9 +16,9 @@
     ],
     "quantiteProduiteMagasin": 395,
     "statut": "enregistree_magasin",
-    "responsableFour": "Ilunga Mukendi",
-    "saisiParMagasin": "Kalala Tshisekedi",
-    "notes": "Hydratation légèrement augmentée (+1,5 kg farine ajusté pour l'humidité ambiante)."
+    "responsableFour": "Fidèle Murhula",
+    "saisiParMagasin": "Jean-Luc Bwija",
+    "notes": "Hydratation ajustée (+1,5 kg farine vu l'humidité matinale du lac Kivu)."
   },
   {
     "id": "FRN-2026-012",
@@ -39,9 +39,9 @@
     ],
     "quantiteProduiteMagasin": 158,
     "statut": "enregistree_magasin",
-    "responsableFour": "Ilunga Mukendi",
-    "saisiParMagasin": "Kalala Tshisekedi",
-    "notes": "Feuilletage régulier, cuisson homogène."
+    "responsableFour": "Fidèle Murhula",
+    "saisiParMagasin": "Jean-Luc Bwija",
+    "notes": "Feuilletage régulier, cuisson homogène au four d'Ibanda."
   },
   {
     "id": "FRN-2026-013",
@@ -62,8 +62,8 @@
     ],
     "quantiteProduiteMagasin": null,
     "statut": "en_attente_magasin",
-    "responsableFour": "Ilunga Mukendi",
+    "responsableFour": "Fidèle Murhula",
     "saisiParMagasin": null,
-    "notes": "Fournée terminée au four — en attente de saisie de la quantité produite par le magasinier."
+    "notes": "Fournée terminée au four — en attente de saisie de la quantité produite au Magasin Central."
   }
 ]

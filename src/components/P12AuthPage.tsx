@@ -106,7 +106,7 @@ export function P12AuthPage() {
         </div>
 
         <div className="text-xs text-zinc-500">
-          PainBeni · Prototype de démonstration avec base de données JSON locale
+          PainBeni · Bukavu, Sud-Kivu (RDC) · Prototype avec base de données JSON locale
         </div>
       </div>
 

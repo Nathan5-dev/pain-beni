@@ -28,7 +28,7 @@ import {
   computeVenteStatus,
 } from '../utils/rules';
 
-const DB_STORAGE_KEY = 'painbeni_mock_db_v1';
+const DB_STORAGE_KEY = 'painbeni_mock_db_v2';
 const SESSION_KEY = 'painbeni_session_user_id';
 const THEME_KEY = 'painbeni_theme';
 
@@ -78,6 +78,12 @@ interface AppContextValue {
   // P4 Stocks, expéditions, pertes, corrections
   createExpedition: (payload: { demandeId: string; magasinId: string; guichetId: string; lignes: Array<{ produitId: string; quantiteExpediee: number }> }) => { ok: boolean; error?: string };
   confirmReception: (expeditionId: string, recues: Record<string, number>, commentaireEcart: string) => void;
+  confirmReceptionFromDemande: (
+    demandeId: string,
+    recues: Record<string, number>,
+    commentaireEcart: string,
+    expeditionId?: string
+  ) => void;
   declarePerte: (payload: { espaceId: string; produitId: string; quantite: number; motif: string }) => { ok: boolean; error?: string };
   recordStockCorrection: (payload: { espaceId: string; typeStock: 'produit_fini' | 'matiere_premiere'; articleId: string; quantiteDelta: number; motif: string }) => void;
 
@@ -698,6 +704,78 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       showToast('Réception confirmée. Seules les quantités réellement reçues ont été ajoutées au stock.');
     },
     [currentUser, showToast]
+  );
+
+  const confirmReceptionFromDemande = useCallback(
+    (
+      demandeId: string,
+      recues: Record<string, number>,
+      commentaireEcart: string,
+      expeditionId?: string
+    ) => {
+      if (!currentUser) return;
+      if (expeditionId) {
+        confirmReception(expeditionId, recues, commentaireEcart);
+        return;
+      }
+      setDb((prev) => {
+        const next: PainBeniDB = JSON.parse(JSON.stringify(prev));
+        const dem = next.demandes.find((d) => d.id === demandeId);
+        if (!dem || dem.statut === 'annulee') return prev;
+        if (!next.stocks.produitsFinis[dem.guichetId]) {
+          next.stocks.produitsFinis[dem.guichetId] = {};
+        }
+        let totalAdded = 0;
+        const summaryParts: string[] = [];
+        for (const l of dem.lignes) {
+          const added = Math.max(0, recues[l.produitId] ?? 0);
+          if (added > 0) {
+            l.quantiteRecue += added;
+            if (l.quantiteExpediee < l.quantiteRecue) {
+              l.quantiteExpediee = l.quantiteRecue;
+            }
+            next.stocks.produitsFinis[dem.guichetId][l.produitId] =
+              (next.stocks.produitsFinis[dem.guichetId][l.produitId] ?? 0) + added;
+            totalAdded += added;
+            summaryParts.push(`${added} ${getProduitName(l.produitId)}`);
+          }
+        }
+        if (totalAdded === 0) return prev;
+        dem.statut = computeDemandeFulfillmentStatus(dem.lignes);
+
+        next.expeditions.unshift({
+          id: `EXP-2026-${String(next.expeditions.length + 1).padStart(3, '0')}`,
+          date: todayIso(),
+          demandeId: dem.id,
+          magasinId: 'MAG-1',
+          guichetId: dem.guichetId,
+          statut: dem.statut === 'livree' ? 'recue' : 'recue_partielle',
+          expediePar: 'Dépôt Magasin Central',
+          recuPar: currentUser.nom,
+          lignes: dem.lignes
+            .filter((l) => (recues[l.produitId] ?? 0) > 0)
+            .map((l) => ({
+              produitId: l.produitId,
+              quantiteExpediee: recues[l.produitId] ?? 0,
+              quantiteRecue: recues[l.produitId] ?? 0,
+              ecart: 0,
+            })),
+          commentaireEcart: commentaireEcart || 'Réception accusée depuis Demandes de produits (P2).',
+        });
+
+        appendHistory(
+          next,
+          dem.guichetId,
+          'Réceptions (P2)',
+          `Accusé de réception — ${dem.id}`,
+          `${summaryParts.join(', ')}${commentaireEcart ? ` · ${commentaireEcart}` : ''}`,
+          currentUser.nom
+        );
+        return next;
+      });
+      showToast('Réception accusée. Les produits reçus ont été ajoutés au stock de votre guichet.');
+    },
+    [confirmReception, currentUser, getProduitName, showToast]
   );
 
   const declarePerte = useCallback(
@@ -1448,6 +1526,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         recordMouvementMP,
         createExpedition,
         confirmReception,
+        confirmReceptionFromDemande,
         declarePerte,
         recordStockCorrection,
         createTransfert,

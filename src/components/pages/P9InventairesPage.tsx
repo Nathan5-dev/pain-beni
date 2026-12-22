@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { Plus, Check, X } from 'lucide-react';
+import { Plus, Check, X, Trash2 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
+import type { Inventaire } from '../../types/painbeni';
 import { formatDateFr } from '../../utils/rules';
 import {
   btnDanger,
@@ -28,22 +29,8 @@ export function P9InventairesPage() {
   const isManager = currentUser?.role === 'gestionnaire_principal';
   const magId = currentUser?.espaceId ?? 'MAG-1';
 
-  const [formOpen, setFormOpen] = useState(false);
-  const [selected, setSelected] = useState<Rubrique[]>(['A', 'B', 'C', 'D']);
-  const [obsA, setObsA] = useState('');
-  const [obsB, setObsB] = useState('');
-  const [obsC, setObsC] = useState('');
-  const [obsD, setObsD] = useState('');
-
-  const toggleRubrique = (r: Rubrique) => {
-    setSelected((prev) => (prev.includes(r) ? prev.filter((x) => x !== r) : [...prev, r]));
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (selected.length === 0) return;
-
-    const lignesA = db.matieresPremieres.slice(0, 6).map((m) => {
+  const buildInitialA = () =>
+    db.matieresPremieres.map((m) => {
       const rest = db.stocks.matieresPremieres[magId]?.[m.id] ?? 0;
       return {
         designation: m.nom,
@@ -56,15 +43,21 @@ export function P9InventairesPage() {
       };
     });
 
-    const lignesB = db.produits.slice(0, 6).map((p) => {
+  const buildInitialB = () =>
+    db.produits.map((p) => {
       const stockMag = db.stocks.produitsFinis[magId]?.[p.id] ?? 0;
+      const enTransit = db.expeditions
+        .filter((e) => e.statut === 'en_transit')
+        .flatMap((e) => e.lignes)
+        .filter((l) => l.produitId === p.id)
+        .reduce((s, l) => s + l.quantiteExpediee, 0);
       const totalSites = Object.values(db.stocks.produitsFinis).reduce((s, site) => s + (site[p.id] ?? 0), 0);
       return {
         designation: p.nom,
         stockMagasin: stockMag,
         produites: 0,
         expediees: 0,
-        enTransit: 0,
+        enTransit,
         recues: 0,
         venduesOuPerdues: 0,
         stockRestantTotal: totalSites,
@@ -72,7 +65,8 @@ export function P9InventairesPage() {
       };
     });
 
-    const lignesC = db.emballagesEquipements.emballages.map((e) => ({
+  const buildInitialC = () =>
+    db.emballagesEquipements.emballages.map((e) => ({
       designation: e.designation,
       unite: e.unite,
       stockDepart: e.stockDepart,
@@ -82,7 +76,8 @@ export function P9InventairesPage() {
       quantiteACommander: e.quantiteACommander,
     }));
 
-    const lignesD = db.emballagesEquipements.equipements.map((eq) => ({
+  const buildInitialD = () =>
+    db.emballagesEquipements.equipements.map((eq) => ({
       designation: eq.designation,
       emplacement: eq.emplacement,
       quantite: eq.quantite,
@@ -90,17 +85,45 @@ export function P9InventairesPage() {
       intervention: eq.intervention,
     }));
 
+  const [formOpen, setFormOpen] = useState(false);
+  const [selected, setSelected] = useState<Rubrique[]>(['A', 'B', 'C', 'D']);
+  const [draftA, setDraftA] = useState<Inventaire['lignesA']>(buildInitialA);
+  const [draftB, setDraftB] = useState<Inventaire['lignesB']>(buildInitialB);
+  const [draftC, setDraftC] = useState<Inventaire['lignesC']>(buildInitialC);
+  const [draftD, setDraftD] = useState<Inventaire['lignesD']>(buildInitialD);
+
+  const [obsA, setObsA] = useState('');
+  const [obsB, setObsB] = useState('');
+  const [obsC, setObsC] = useState('');
+  const [obsD, setObsD] = useState('');
+
+  const openNewForm = () => {
+    setDraftA(buildInitialA());
+    setDraftB(buildInitialB());
+    setDraftC(buildInitialC());
+    setDraftD(buildInitialD());
+    setFormOpen(true);
+  };
+
+  const toggleRubrique = (r: Rubrique) => {
+    setSelected((prev) => (prev.includes(r) ? prev.filter((x) => x !== r) : [...prev, r]));
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (selected.length === 0) return;
+
     createInventaire({
       date: '2026-12-22',
       magasinId: magId,
       rubriquesSelectionnees: selected,
-      lignesA: selected.includes('A') ? lignesA : [],
+      lignesA: selected.includes('A') ? draftA.filter((l) => l.designation.trim()) : [],
       observationA: obsA,
-      lignesB: selected.includes('B') ? lignesB : [],
+      lignesB: selected.includes('B') ? draftB.filter((l) => l.designation.trim()) : [],
       observationB: obsB,
-      lignesC: selected.includes('C') ? lignesC : [],
+      lignesC: selected.includes('C') ? draftC.filter((l) => l.designation.trim()) : [],
       observationC: obsC,
-      lignesD: selected.includes('D') ? lignesD : [],
+      lignesD: selected.includes('D') ? draftD.filter((l) => l.designation.trim()) : [],
       observationD: obsD,
     });
 
@@ -111,18 +134,21 @@ export function P9InventairesPage() {
     setObsD('');
   };
 
+  const compactInput =
+    'w-full px-2 py-1 text-xs rounded border border-[#D8D8D2] dark:border-[#2E3440] bg-white dark:bg-[#12151A] text-zinc-900 dark:text-zinc-100';
+
   return (
     <div className="space-y-6">
       <PageHeader
         title="Inventaires des stocks"
         description={
           isMagasin
-            ? 'Sélectionnez les rubriques concernées (A à D), établissez l’inventaire global des stocks et ajoutez une observation sous chaque rubrique.'
+            ? 'Sélectionnez les rubriques concernées (A à D), complétez ou ajoutez des éléments dans chaque rubrique selon le contexte de la boulangerie à Bukavu, puis ajoutez vos observations.'
             : 'Consultez et approuvez les inventaires globaux établis par le magasinier. Seuls le magasinier et le gestionnaire principal y ont accès.'
         }
         actions={
           isMagasin && (
-            <button type="button" onClick={() => setFormOpen(true)} className={btnPrimary}>
+            <button type="button" onClick={openNewForm} className={btnPrimary}>
               <Plus className="w-4 h-4" />
               <span>Nouvel inventaire</span>
             </button>
@@ -132,12 +158,12 @@ export function P9InventairesPage() {
 
       {isMagasin && (
         <DisclosurePanel
-          title="Établir un nouvel inventaire global"
-          subtitle="Cochez les rubriques à inclure avant de valider"
+          title="Établir un nouvel inventaire global (rubriques A à D)"
+          subtitle="Tous les éléments actuels sont pré-remplis — vous pouvez modifier chaque ligne ou en ajouter de nouvelles"
           open={formOpen}
           onToggle={() => setFormOpen((o) => !o)}
         >
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className="space-y-6">
             <div className="grid sm:grid-cols-2 gap-2.5">
               {(['A', 'B', 'C', 'D'] as Rubrique[]).map((r) => (
                 <label
@@ -159,32 +185,378 @@ export function P9InventairesPage() {
               ))}
             </div>
 
+            {/* Rubrique A */}
             {selected.includes('A') && (
-              <div>
-                <label className={labelCls}>Observation — Rubrique A (Matières premières)</label>
-                <textarea rows={2} value={obsA} onChange={(e) => setObsA(e.target.value)} placeholder="Observation facultative..." className={inputCls} />
-              </div>
-            )}
-            {selected.includes('B') && (
-              <div>
-                <label className={labelCls}>Observation — Rubrique B (Produits finis)</label>
-                <textarea rows={2} value={obsB} onChange={(e) => setObsB(e.target.value)} placeholder="Observation facultative..." className={inputCls} />
-              </div>
-            )}
-            {selected.includes('C') && (
-              <div>
-                <label className={labelCls}>Observation — Rubrique C (Emballages et consommables)</label>
-                <textarea rows={2} value={obsC} onChange={(e) => setObsC(e.target.value)} placeholder="Observation facultative..." className={inputCls} />
-              </div>
-            )}
-            {selected.includes('D') && (
-              <div>
-                <label className={labelCls}>Observation — Rubrique D (Équipements et matériels)</label>
-                <textarea rows={2} value={obsD} onChange={(e) => setObsD(e.target.value)} placeholder="Observation facultative..." className={inputCls} />
+              <div className="space-y-2.5 pt-4 border-t border-[#E4E4E0] dark:border-[#262B33]">
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="text-sm font-bold">{RUBRIQUE_LABELS.A} ({draftA.length})</h3>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setDraftA((prev) => [
+                        ...prev,
+                        {
+                          designation: '',
+                          unite: 'kg',
+                          stockDepart: 0,
+                          entrees: 0,
+                          consommeesOuPerdues: 0,
+                          stockRestant: 0,
+                          quantiteACommander: 0,
+                        },
+                      ])
+                    }
+                    className="text-xs font-semibold text-amber-700 dark:text-amber-400 hover:underline cursor-pointer"
+                  >
+                    + Ajouter une matière première
+                  </button>
+                </div>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-xs">
+                    <thead>
+                      <tr className="text-left text-zinc-500">
+                        <th className="py-1 pr-1.5 font-medium min-w-[160px]">Désignation</th>
+                        <th className="py-1 px-1 font-medium w-20">Unité</th>
+                        <th className="py-1 px-1 font-medium w-20">Départ</th>
+                        <th className="py-1 px-1 font-medium w-20">Entrées</th>
+                        <th className="py-1 px-1 font-medium w-24">Consomm./Perd.</th>
+                        <th className="py-1 px-1 font-medium w-20">Restant</th>
+                        <th className="py-1 px-1 font-medium w-24">À commander</th>
+                        <th className="py-1 pl-1 w-8"></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {draftA.map((row, idx) => (
+                        <tr key={idx} className="border-t border-[#EFEFEB] dark:border-[#232832]">
+                          <td className="py-1.5 pr-1.5">
+                            <input
+                              type="text"
+                              value={row.designation}
+                              onChange={(e) => setDraftA((p) => p.map((r, i) => (i === idx ? { ...r, designation: e.target.value } : r)))}
+                              placeholder="Ex. Vanille liquide"
+                              className={compactInput}
+                            />
+                          </td>
+                          <td className="py-1.5 px-1">
+                            <input
+                              type="text"
+                              value={row.unite}
+                              onChange={(e) => setDraftA((p) => p.map((r, i) => (i === idx ? { ...r, unite: e.target.value } : r)))}
+                              className={compactInput}
+                            />
+                          </td>
+                          <td className="py-1.5 px-1">
+                            <input
+                              type="number"
+                              value={row.stockDepart}
+                              onChange={(e) => setDraftA((p) => p.map((r, i) => (i === idx ? { ...r, stockDepart: Number(e.target.value) } : r)))}
+                              className={`${compactInput} tabular-nums text-right`}
+                            />
+                          </td>
+                          <td className="py-1.5 px-1">
+                            <input
+                              type="number"
+                              value={row.entrees}
+                              onChange={(e) => setDraftA((p) => p.map((r, i) => (i === idx ? { ...r, entrees: Number(e.target.value) } : r)))}
+                              className={`${compactInput} tabular-nums text-right`}
+                            />
+                          </td>
+                          <td className="py-1.5 px-1">
+                            <input
+                              type="number"
+                              value={row.consommeesOuPerdues}
+                              onChange={(e) => setDraftA((p) => p.map((r, i) => (i === idx ? { ...r, consommeesOuPerdues: Number(e.target.value) } : r)))}
+                              className={`${compactInput} tabular-nums text-right`}
+                            />
+                          </td>
+                          <td className="py-1.5 px-1">
+                            <input
+                              type="number"
+                              value={row.stockRestant}
+                              onChange={(e) => setDraftA((p) => p.map((r, i) => (i === idx ? { ...r, stockRestant: Number(e.target.value) } : r)))}
+                              className={`${compactInput} tabular-nums text-right font-semibold`}
+                            />
+                          </td>
+                          <td className="py-1.5 px-1">
+                            <input
+                              type="number"
+                              value={row.quantiteACommander}
+                              onChange={(e) => setDraftA((p) => p.map((r, i) => (i === idx ? { ...r, quantiteACommander: Number(e.target.value) } : r)))}
+                              className={`${compactInput} tabular-nums text-right`}
+                            />
+                          </td>
+                          <td className="py-1.5 pl-1 text-right">
+                            <button
+                              type="button"
+                              aria-label="Retirer la ligne matière première"
+                              onClick={() => setDraftA((p) => p.filter((_, i) => i !== idx))}
+                              className="p-1 text-zinc-400 hover:text-red-600 cursor-pointer"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                <div>
+                  <label className={labelCls}>Observation — Rubrique A (Matières premières)</label>
+                  <textarea rows={2} value={obsA} onChange={(e) => setObsA(e.target.value)} placeholder="Observation facultative..." className={inputCls} />
+                </div>
               </div>
             )}
 
-            <div className="flex justify-end gap-2">
+            {/* Rubrique B */}
+            {selected.includes('B') && (
+              <div className="space-y-2.5 pt-4 border-t border-[#E4E4E0] dark:border-[#262B33]">
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="text-sm font-bold">{RUBRIQUE_LABELS.B} ({draftB.length})</h3>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setDraftB((prev) => [
+                        ...prev,
+                        {
+                          designation: '',
+                          stockMagasin: 0,
+                          produites: 0,
+                          expediees: 0,
+                          enTransit: 0,
+                          recues: 0,
+                          venduesOuPerdues: 0,
+                          stockRestantTotal: 0,
+                          quantiteAProduire: 0,
+                        },
+                      ])
+                    }
+                    className="text-xs font-semibold text-amber-700 dark:text-amber-400 hover:underline cursor-pointer"
+                  >
+                    + Ajouter un produit fini
+                  </button>
+                </div>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-xs">
+                    <thead>
+                      <tr className="text-left text-zinc-500">
+                        <th className="py-1 pr-1.5 font-medium min-w-[160px]">Désignation</th>
+                        <th className="py-1 px-1 font-medium w-20">Magasin</th>
+                        <th className="py-1 px-1 font-medium w-20">Produites</th>
+                        <th className="py-1 px-1 font-medium w-20">Expédiées</th>
+                        <th className="py-1 px-1 font-medium w-20">En transit</th>
+                        <th className="py-1 px-1 font-medium w-20">Reçues</th>
+                        <th className="py-1 px-1 font-medium w-20">Rest. total</th>
+                        <th className="py-1 px-1 font-medium w-20">À produire</th>
+                        <th className="py-1 pl-1 w-8"></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {draftB.map((row, idx) => (
+                        <tr key={idx} className="border-t border-[#EFEFEB] dark:border-[#232832]">
+                          <td className="py-1.5 pr-1.5">
+                            <input
+                              type="text"
+                              value={row.designation}
+                              onChange={(e) => setDraftB((p) => p.map((r, i) => (i === idx ? { ...r, designation: e.target.value } : r)))}
+                              placeholder="Ex. Pain au sésame"
+                              className={compactInput}
+                            />
+                          </td>
+                          <td className="py-1.5 px-1">
+                            <input type="number" value={row.stockMagasin} onChange={(e) => setDraftB((p) => p.map((r, i) => (i === idx ? { ...r, stockMagasin: Number(e.target.value) } : r)))} className={`${compactInput} tabular-nums text-right`} />
+                          </td>
+                          <td className="py-1.5 px-1">
+                            <input type="number" value={row.produites} onChange={(e) => setDraftB((p) => p.map((r, i) => (i === idx ? { ...r, produites: Number(e.target.value) } : r)))} className={`${compactInput} tabular-nums text-right`} />
+                          </td>
+                          <td className="py-1.5 px-1">
+                            <input type="number" value={row.expediees} onChange={(e) => setDraftB((p) => p.map((r, i) => (i === idx ? { ...r, expediees: Number(e.target.value) } : r)))} className={`${compactInput} tabular-nums text-right`} />
+                          </td>
+                          <td className="py-1.5 px-1">
+                            <input type="number" value={row.enTransit} onChange={(e) => setDraftB((p) => p.map((r, i) => (i === idx ? { ...r, enTransit: Number(e.target.value) } : r)))} className={`${compactInput} tabular-nums text-right`} />
+                          </td>
+                          <td className="py-1.5 px-1">
+                            <input type="number" value={row.recues} onChange={(e) => setDraftB((p) => p.map((r, i) => (i === idx ? { ...r, recues: Number(e.target.value) } : r)))} className={`${compactInput} tabular-nums text-right`} />
+                          </td>
+                          <td className="py-1.5 px-1">
+                            <input type="number" value={row.stockRestantTotal} onChange={(e) => setDraftB((p) => p.map((r, i) => (i === idx ? { ...r, stockRestantTotal: Number(e.target.value) } : r)))} className={`${compactInput} tabular-nums text-right font-semibold`} />
+                          </td>
+                          <td className="py-1.5 px-1">
+                            <input type="number" value={row.quantiteAProduire} onChange={(e) => setDraftB((p) => p.map((r, i) => (i === idx ? { ...r, quantiteAProduire: Number(e.target.value) } : r)))} className={`${compactInput} tabular-nums text-right`} />
+                          </td>
+                          <td className="py-1.5 pl-1 text-right">
+                            <button type="button" aria-label="Retirer la ligne produit fini" onClick={() => setDraftB((p) => p.filter((_, i) => i !== idx))} className="p-1 text-zinc-400 hover:text-red-600 cursor-pointer">
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                <div>
+                  <label className={labelCls}>Observation — Rubrique B (Produits finis)</label>
+                  <textarea rows={2} value={obsB} onChange={(e) => setObsB(e.target.value)} placeholder="Observation facultative..." className={inputCls} />
+                </div>
+              </div>
+            )}
+
+            {/* Rubrique C */}
+            {selected.includes('C') && (
+              <div className="space-y-2.5 pt-4 border-t border-[#E4E4E0] dark:border-[#262B33]">
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="text-sm font-bold">{RUBRIQUE_LABELS.C} ({draftC.length})</h3>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setDraftC((prev) => [
+                        ...prev,
+                        {
+                          designation: '',
+                          unite: 'pièce',
+                          stockDepart: 0,
+                          recues: 0,
+                          utiliseesOuPerdues: 0,
+                          stockRestant: 0,
+                          quantiteACommander: 0,
+                        },
+                      ])
+                    }
+                    className="text-xs font-semibold text-amber-700 dark:text-amber-400 hover:underline cursor-pointer"
+                  >
+                    + Ajouter un emballage / consommable
+                  </button>
+                </div>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-xs">
+                    <thead>
+                      <tr className="text-left text-zinc-500">
+                        <th className="py-1 pr-1.5 font-medium min-w-[180px]">Désignation</th>
+                        <th className="py-1 px-1 font-medium w-28">Unité</th>
+                        <th className="py-1 px-1 font-medium w-20">Départ</th>
+                        <th className="py-1 px-1 font-medium w-20">Reçues</th>
+                        <th className="py-1 px-1 font-medium w-24">Utilisées/Perd.</th>
+                        <th className="py-1 px-1 font-medium w-20">Restant</th>
+                        <th className="py-1 px-1 font-medium w-24">À commander</th>
+                        <th className="py-1 pl-1 w-8"></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {draftC.map((row, idx) => (
+                        <tr key={idx} className="border-t border-[#EFEFEB] dark:border-[#232832]">
+                          <td className="py-1.5 pr-1.5">
+                            <input type="text" value={row.designation} onChange={(e) => setDraftC((p) => p.map((r, i) => (i === idx ? { ...r, designation: e.target.value } : r)))} placeholder="Ex. Film alimentaire" className={compactInput} />
+                          </td>
+                          <td className="py-1.5 px-1">
+                            <input type="text" value={row.unite} onChange={(e) => setDraftC((p) => p.map((r, i) => (i === idx ? { ...r, unite: e.target.value } : r)))} className={compactInput} />
+                          </td>
+                          <td className="py-1.5 px-1">
+                            <input type="number" value={row.stockDepart} onChange={(e) => setDraftC((p) => p.map((r, i) => (i === idx ? { ...r, stockDepart: Number(e.target.value) } : r)))} className={`${compactInput} tabular-nums text-right`} />
+                          </td>
+                          <td className="py-1.5 px-1">
+                            <input type="number" value={row.recues} onChange={(e) => setDraftC((p) => p.map((r, i) => (i === idx ? { ...r, recues: Number(e.target.value) } : r)))} className={`${compactInput} tabular-nums text-right`} />
+                          </td>
+                          <td className="py-1.5 px-1">
+                            <input type="number" value={row.utiliseesOuPerdues} onChange={(e) => setDraftC((p) => p.map((r, i) => (i === idx ? { ...r, utiliseesOuPerdues: Number(e.target.value) } : r)))} className={`${compactInput} tabular-nums text-right`} />
+                          </td>
+                          <td className="py-1.5 px-1">
+                            <input type="number" value={row.stockRestant} onChange={(e) => setDraftC((p) => p.map((r, i) => (i === idx ? { ...r, stockRestant: Number(e.target.value) } : r)))} className={`${compactInput} tabular-nums text-right font-semibold`} />
+                          </td>
+                          <td className="py-1.5 px-1">
+                            <input type="number" value={row.quantiteACommander} onChange={(e) => setDraftC((p) => p.map((r, i) => (i === idx ? { ...r, quantiteACommander: Number(e.target.value) } : r)))} className={`${compactInput} tabular-nums text-right`} />
+                          </td>
+                          <td className="py-1.5 pl-1 text-right">
+                            <button type="button" aria-label="Retirer la ligne emballage" onClick={() => setDraftC((p) => p.filter((_, i) => i !== idx))} className="p-1 text-zinc-400 hover:text-red-600 cursor-pointer">
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                <div>
+                  <label className={labelCls}>Observation — Rubrique C (Emballages et consommables)</label>
+                  <textarea rows={2} value={obsC} onChange={(e) => setObsC(e.target.value)} placeholder="Observation facultative..." className={inputCls} />
+                </div>
+              </div>
+            )}
+
+            {/* Rubrique D */}
+            {selected.includes('D') && (
+              <div className="space-y-2.5 pt-4 border-t border-[#E4E4E0] dark:border-[#262B33]">
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="text-sm font-bold">{RUBRIQUE_LABELS.D} ({draftD.length})</h3>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setDraftD((prev) => [
+                        ...prev,
+                        {
+                          designation: '',
+                          emplacement: 'Four Principal (Ibanda)',
+                          quantite: 1,
+                          etat: 'en_service',
+                          intervention: '',
+                        },
+                      ])
+                    }
+                    className="text-xs font-semibold text-amber-700 dark:text-amber-400 hover:underline cursor-pointer"
+                  >
+                    + Ajouter un équipement / matériel
+                  </button>
+                </div>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-xs">
+                    <thead>
+                      <tr className="text-left text-zinc-500">
+                        <th className="py-1 pr-1.5 font-medium min-w-[180px]">Désignation</th>
+                        <th className="py-1 px-1 font-medium min-w-[160px]">Emplacement</th>
+                        <th className="py-1 px-1 font-medium w-16">Qté</th>
+                        <th className="py-1 px-1 font-medium w-32">État</th>
+                        <th className="py-1 px-1 font-medium min-w-[170px]">Intervention à prévoir</th>
+                        <th className="py-1 pl-1 w-8"></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {draftD.map((row, idx) => (
+                        <tr key={idx} className="border-t border-[#EFEFEB] dark:border-[#232832]">
+                          <td className="py-1.5 pr-1.5">
+                            <input type="text" value={row.designation} onChange={(e) => setDraftD((p) => p.map((r, i) => (i === idx ? { ...r, designation: e.target.value } : r)))} placeholder="Ex. Chariot à plaques" className={compactInput} />
+                          </td>
+                          <td className="py-1.5 px-1">
+                            <input type="text" value={row.emplacement} onChange={(e) => setDraftD((p) => p.map((r, i) => (i === idx ? { ...r, emplacement: e.target.value } : r)))} className={compactInput} />
+                          </td>
+                          <td className="py-1.5 px-1">
+                            <input type="number" min={1} value={row.quantite} onChange={(e) => setDraftD((p) => p.map((r, i) => (i === idx ? { ...r, quantite: Math.max(0, Number(e.target.value)) } : r)))} className={`${compactInput} tabular-nums text-right`} />
+                          </td>
+                          <td className="py-1.5 px-1">
+                            <select value={row.etat} onChange={(e) => setDraftD((p) => p.map((r, i) => (i === idx ? { ...r, etat: e.target.value as 'en_service' | 'a_reparer' | 'hors_service' } : r)))} className={compactInput}>
+                              <option value="en_service">En service</option>
+                              <option value="a_reparer">À réparer</option>
+                              <option value="hors_service">Hors service</option>
+                            </select>
+                          </td>
+                          <td className="py-1.5 px-1">
+                            <input type="text" value={row.intervention} onChange={(e) => setDraftD((p) => p.map((r, i) => (i === idx ? { ...r, intervention: e.target.value } : r)))} placeholder="Ras / Entretien..." className={compactInput} />
+                          </td>
+                          <td className="py-1.5 pl-1 text-right">
+                            <button type="button" aria-label="Retirer la ligne équipement" onClick={() => setDraftD((p) => p.filter((_, i) => i !== idx))} className="p-1 text-zinc-400 hover:text-red-600 cursor-pointer">
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                <div>
+                  <label className={labelCls}>Observation — Rubrique D (Équipements et matériels)</label>
+                  <textarea rows={2} value={obsD} onChange={(e) => setObsD(e.target.value)} placeholder="Observation facultative..." className={inputCls} />
+                </div>
+              </div>
+            )}
+
+            <div className="flex justify-end gap-2 pt-3 border-t border-[#E4E4E0] dark:border-[#262B33]">
               <button type="button" onClick={() => setFormOpen(false)} className={btnSecondary}>
                 Annuler
               </button>
