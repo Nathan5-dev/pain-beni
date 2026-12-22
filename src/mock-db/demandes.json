@@ -1,0 +1,68 @@
+[
+  {
+    "id": "DEM-2026-001",
+    "date": "2026-12-22",
+    "guichetId": "GUI-1",
+    "creePar": "Chantal Bahati",
+    "statut": "partiellement_livree",
+    "observations": "Forte demande matinale pour les baguettes et croissants.",
+    "lignes": [
+      { "produitId": "PRD-BAG", "quantiteDemandee": 200, "quantiteAllouee": 180, "quantiteExpediee": 120, "quantiteRecue": 115 },
+      { "produitId": "PRD-CROI", "quantiteDemandee": 60, "quantiteAllouee": 60, "quantiteExpediee": 60, "quantiteRecue": 60 },
+      { "produitId": "PRD-ROND", "quantiteDemandee": 50, "quantiteAllouee": 45, "quantiteExpediee": 0, "quantiteRecue": 0 }
+    ],
+    "dateValidation": "2026-12-22T06:15:00"
+  },
+  {
+    "id": "DEM-2026-002",
+    "date": "2026-12-22",
+    "guichetId": "GUI-2",
+    "creePar": "Patrick Mutombo",
+    "statut": "validee",
+    "observations": "Livraison souhaitée avant 08h00 pour les voyageurs.",
+    "lignes": [
+      { "produitId": "PRD-BAG", "quantiteDemandee": 150, "quantiteAllouee": 140, "quantiteExpediee": 0, "quantiteRecue": 0 },
+      { "produitId": "PRD-CHOC", "quantiteDemandee": 45, "quantiteAllouee": 40, "quantiteExpediee": 0, "quantiteRecue": 0 },
+      { "produitId": "PRD-BEIG", "quantiteDemandee": 100, "quantiteAllouee": 100, "quantiteExpediee": 0, "quantiteRecue": 0 }
+    ],
+    "dateValidation": "2026-12-22T06:22:00"
+  },
+  {
+    "id": "DEM-2026-003",
+    "date": "2026-12-22",
+    "guichetId": "GUI-3",
+    "creePar": "Grâce Mwamba",
+    "statut": "brouillon",
+    "observations": "Brouillon en cours de préparation.",
+    "lignes": [
+      { "produitId": "PRD-BAG", "quantiteDemandee": 180, "quantiteAllouee": 0, "quantiteExpediee": 0, "quantiteRecue": 0 },
+      { "produitId": "PRD-ROND", "quantiteDemandee": 60, "quantiteAllouee": 0, "quantiteExpediee": 0, "quantiteRecue": 0 }
+    ],
+    "dateValidation": null
+  },
+  {
+    "id": "DEM-2026-004",
+    "date": "2026-12-21",
+    "guichetId": "GUI-4",
+    "creePar": "Jonas Nsimba",
+    "statut": "livree",
+    "observations": "Commande complète réceptionnée sans écart.",
+    "lignes": [
+      { "produitId": "PRD-COMP", "quantiteDemandee": 35, "quantiteAllouee": 35, "quantiteExpediee": 35, "quantiteRecue": 35 },
+      { "produitId": "PRD-BRIO", "quantiteDemandee": 20, "quantiteAllouee": 20, "quantiteExpediee": 20, "quantiteRecue": 20 }
+    ],
+    "dateValidation": "2026-12-21T06:05:00"
+  },
+  {
+    "id": "DEM-2026-005",
+    "date": "2026-12-20",
+    "guichetId": "GUI-1",
+    "creePar": "Chantal Bahati",
+    "statut": "annulee",
+    "observations": "Erreur de saisie sur la quantité de cakes — remplacée.",
+    "lignes": [
+      { "produitId": "PRD-CAKE", "quantiteDemandee": 40, "quantiteAllouee": 0, "quantiteExpediee": 0, "quantiteRecue": 0 }
+    ],
+    "dateValidation": "2026-12-20T06:30:00"
+  }
+]

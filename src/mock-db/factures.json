@@ -1,0 +1,24 @@
+[
+  {
+    "id": "FAC-2026-001",
+    "numero": "PB-FAC-2026-014",
+    "date": "2026-12-22",
+    "venteId": "VNT-2026-002",
+    "guichetId": "GUI-1",
+    "clientNom": "Hôtel Grand Lac",
+    "clientContact": "+243 811 220 330",
+    "montantTotal": 91000,
+    "emisePar": "Chantal Bahati"
+  },
+  {
+    "id": "FAC-2026-002",
+    "numero": "PB-FAC-2026-013",
+    "date": "2026-12-21",
+    "venteId": "VNT-2026-003",
+    "guichetId": "GUI-2",
+    "clientNom": "Buffet de la Gare",
+    "clientContact": "buffet.gare@mail.cd",
+    "montantTotal": 77000,
+    "emisePar": "Patrick Mutombo"
+  }
+]

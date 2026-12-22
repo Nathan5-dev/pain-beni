@@ -1,0 +1,52 @@
+[
+  {
+    "id": "EB-2026-001",
+    "date": "2026-12-22",
+    "espaceId": "GUI-1",
+    "emetteur": "Chantal Bahati",
+    "titre": "Remplacement trancheuse et petits matériels comptoir",
+    "statut": "en_attente",
+    "elements": [
+      { "designation": "Réparation moteur trancheuse automatique", "quantite": 1, "prixUnitaire": 185000 },
+      { "designation": "Pinces de service inox", "quantite": 4, "prixUnitaire": 8500 },
+      { "designation": "Papiers rouleau ticket caisse", "quantite": 10, "prixUnitaire": 2500 }
+    ],
+    "prixTotal": 244000,
+    "signePar": null,
+    "dateSignature": null,
+    "commentaire": ""
+  },
+  {
+    "id": "EB-2026-002",
+    "date": "2026-12-22",
+    "espaceId": "FOUR-1",
+    "emetteur": "Ilunga Mukendi",
+    "titre": "Maintenance laminoir et tabliers de production",
+    "statut": "en_attente",
+    "elements": [
+      { "designation": "Courroie de tapis laminoir", "quantite": 1, "prixUnitaire": 95000 },
+      { "designation": "Thermomètre sonde cuisson", "quantite": 2, "prixUnitaire": 22000 },
+      { "designation": "Tabliers coton épais", "quantite": 6, "prixUnitaire": 12000 }
+    ],
+    "prixTotal": 211000,
+    "signePar": null,
+    "dateSignature": null,
+    "commentaire": ""
+  },
+  {
+    "id": "EB-2026-003",
+    "date": "2026-12-21",
+    "espaceId": "MAG-1",
+    "emetteur": "Kalala Tshisekedi",
+    "titre": "Réapprovisionnement sacs kraft et boîtes pâtissières",
+    "statut": "signe",
+    "elements": [
+      { "designation": "Sacs papier kraft baguette (paquet 100u)", "quantite": 20, "prixUnitaire": 6000 },
+      { "designation": "Boîtes pâtissières carton", "quantite": 100, "prixUnitaire": 800 }
+    ],
+    "prixTotal": 200000,
+    "signePar": "Mbuyi Kabongo",
+    "dateSignature": "2026-12-21T16:10:00",
+    "commentaire": "Approuvé — priorité livraisons de fin d'année."
+  }
+]

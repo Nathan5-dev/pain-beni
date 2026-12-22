@@ -1,0 +1,75 @@
+[
+  {
+    "id": "VNT-2026-001",
+    "date": "2026-12-22",
+    "guichetId": "GUI-1",
+    "typePaiement": "comptant",
+    "clientNom": "Ventes comptoir matin",
+    "lignes": [
+      { "produitId": "PRD-BAG", "quantite": 80, "prixUnitaire": 1000 },
+      { "produitId": "PRD-CROI", "quantite": 25, "prixUnitaire": 1500 },
+      { "produitId": "PRD-ROND", "quantite": 20, "prixUnitaire": 1500 }
+    ],
+    "montantTotal": 147500,
+    "montantPaye": 147500,
+    "statut": "payee",
+    "paiements": [
+      { "date": "2026-12-22", "montant": 147500, "mode": "Espèces" }
+    ],
+    "saisiPar": "Chantal Bahati"
+  },
+  {
+    "id": "VNT-2026-002",
+    "date": "2026-12-22",
+    "guichetId": "GUI-1",
+    "typePaiement": "credit",
+    "clientNom": "Hôtel Grand Lac",
+    "lignes": [
+      { "produitId": "PRD-BAG", "quantite": 40, "prixUnitaire": 1000 },
+      { "produitId": "PRD-CROI", "quantite": 20, "prixUnitaire": 1500 },
+      { "produitId": "PRD-BRIO", "quantite": 6, "prixUnitaire": 3500 }
+    ],
+    "montantTotal": 91000,
+    "montantPaye": 40000,
+    "statut": "partielle",
+    "paiements": [
+      { "date": "2026-12-22", "montant": 40000, "mode": "Espèces" }
+    ],
+    "saisiPar": "Chantal Bahati"
+  },
+  {
+    "id": "VNT-2026-003",
+    "date": "2026-12-21",
+    "guichetId": "GUI-2",
+    "typePaiement": "credit",
+    "clientNom": "Buffet de la Gare",
+    "lignes": [
+      { "produitId": "PRD-BAG", "quantite": 50, "prixUnitaire": 1000 },
+      { "produitId": "PRD-CHOC", "quantite": 15, "prixUnitaire": 1800 }
+    ],
+    "montantTotal": 77000,
+    "montantPaye": 0,
+    "statut": "impayee",
+    "paiements": [],
+    "saisiPar": "Patrick Mutombo"
+  },
+  {
+    "id": "VNT-2026-004",
+    "date": "2026-12-21",
+    "guichetId": "GUI-4",
+    "typePaiement": "comptant",
+    "clientNom": "Ventes comptoir journée",
+    "lignes": [
+      { "produitId": "PRD-COMP", "quantite": 18, "prixUnitaire": 2000 },
+      { "produitId": "PRD-BEIG", "quantite": 60, "prixUnitaire": 500 },
+      { "produitId": "PRD-CAKE", "quantite": 3, "prixUnitaire": 5000 }
+    ],
+    "montantTotal": 81000,
+    "montantPaye": 81000,
+    "statut": "payee",
+    "paiements": [
+      { "date": "2026-12-21", "montant": 81000, "mode": "Espèces" }
+    ],
+    "saisiPar": "Jonas Nsimba"
+  }
+]

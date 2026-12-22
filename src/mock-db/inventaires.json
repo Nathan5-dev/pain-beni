@@ -1,0 +1,32 @@
+[
+  {
+    "id": "INV-2026-001",
+    "date": "2026-12-21",
+    "etabliPar": "Kalala Tshisekedi",
+    "magasinId": "MAG-1",
+    "statut": "en_attente",
+    "rubriquesSelectionnees": ["A", "B", "C", "D"],
+    "lignesA": [
+      { "designation": "Farine de blé T55", "unite": "kg", "stockDepart": 540, "entrees": 250, "consommeesOuPerdues": 150, "stockRestant": 640, "quantiteACommander": 100 },
+      { "designation": "Sucre blanc fin", "unite": "kg", "stockDepart": 135, "entrees": 0, "consommeesOuPerdues": 17, "stockRestant": 118, "quantiteACommander": 0 },
+      { "designation": "Beurre de tourage", "unite": "kg", "stockDepart": 38, "entrees": 0, "consommeesOuPerdues": 9, "stockRestant": 29, "quantiteACommander": 15 }
+    ],
+    "observationA": "Prévoir une livraison de farine avant fin de semaine.",
+    "lignesB": [
+      { "designation": "Baguette classique", "stockMagasin": 420, "produites": 395, "expediees": 200, "enTransit": 80, "recues": 115, "venduesOuPerdues": 84, "stockRestantTotal": 950, "quantiteAProduire": 400 },
+      { "designation": "Croissant au beurre", "stockMagasin": 160, "produites": 158, "expediees": 60, "enTransit": 0, "recues": 60, "venduesOuPerdues": 25, "stockRestantTotal": 337, "quantiteAProduire": 120 }
+    ],
+    "observationB": "Écart de 5 baguettes signalé sur EXP-2026-001.",
+    "lignesC": [
+      { "designation": "Sacs papier kraft baguette", "unite": "paquet (100u)", "stockDepart": 42, "recues": 20, "utiliseesOuPerdues": 14, "stockRestant": 48, "quantiteACommander": 10 },
+      { "designation": "Boîtes pâtissières carton", "unite": "pièce", "stockDepart": 180, "recues": 50, "utiliseesOuPerdues": 62, "stockRestant": 168, "quantiteACommander": 100 }
+    ],
+    "observationC": "Stock de boîtes pâtissières à renforcer avant les fêtes.",
+    "lignesD": [
+      { "designation": "Four rotatif à gaz 16 niveaux", "emplacement": "Four Principal", "quantite": 1, "etat": "en_service", "intervention": "Révision brûleur prévue" },
+      { "designation": "Laminoir à pâte feuilletée", "emplacement": "Four Principal", "quantite": 1, "etat": "a_reparer", "intervention": "Remplacement courroie urgent" },
+      { "designation": "Trancheuse à pain automatique", "emplacement": "Guichet Centre-Ville", "quantite": 1, "etat": "hors_service", "intervention": "Moteur grillé — devis transmis" }
+    ],
+    "observationD": "Priorité réparation laminoir pour ne pas ralentir les viennoiseries."
+  }
+]

@@ -1,0 +1,65 @@
+[
+  {
+    "id": "LC-001",
+    "date": "2026-12-20",
+    "reference": "REPORT",
+    "libelle": "Solde initial de caisse reporté",
+    "origine": "manuel",
+    "sens": "entree",
+    "montant": 320000
+  },
+  {
+    "id": "LC-002",
+    "date": "2026-12-20",
+    "reference": "BE-0143",
+    "libelle": "Apport trésorerie pour approvisionnement farine",
+    "origine": "bon_entree",
+    "sens": "entree",
+    "montant": 500000
+  },
+  {
+    "id": "LC-003",
+    "date": "2026-12-21",
+    "reference": "VNT-2026-004",
+    "libelle": "Ventes comptant — Guichet Université",
+    "origine": "vente_comptant",
+    "sens": "entree",
+    "montant": 81000
+  },
+  {
+    "id": "LC-004",
+    "date": "2026-12-22",
+    "reference": "VNT-2026-001",
+    "libelle": "Ventes comptant — Guichet Centre-Ville",
+    "origine": "vente_comptant",
+    "sens": "entree",
+    "montant": 147500
+  },
+  {
+    "id": "LC-005",
+    "date": "2026-12-22",
+    "reference": "VNT-2026-002",
+    "libelle": "Acompte client Hôtel Grand Lac (vente à crédit)",
+    "origine": "reglement_credit",
+    "sens": "entree",
+    "montant": 40000
+  },
+  {
+    "id": "LC-006",
+    "date": "2026-12-22",
+    "reference": "BS-0089",
+    "libelle": "Achat urgent levure sèche et sel raffiné",
+    "origine": "bon_sortie",
+    "sens": "sortie",
+    "montant": 45000
+  },
+  {
+    "id": "LC-007",
+    "date": "2026-12-22",
+    "reference": "BS-0090",
+    "libelle": "Carburant triporteur livraisons matinales",
+    "origine": "bon_sortie",
+    "sens": "sortie",
+    "montant": 18000
+  }
+]

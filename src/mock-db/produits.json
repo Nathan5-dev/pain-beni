@@ -1,0 +1,74 @@
+[
+  {
+    "id": "PRD-BAG",
+    "code": "PN-01",
+    "nom": "Baguette classique",
+    "categorieId": "CAT-PAIN",
+    "unite": "pièce",
+    "prixVente": 1000,
+    "coutProduction": 620
+  },
+  {
+    "id": "PRD-ROND",
+    "code": "PN-02",
+    "nom": "Pain rond 500g",
+    "categorieId": "CAT-PAIN",
+    "unite": "pièce",
+    "prixVente": 1500,
+    "coutProduction": 920
+  },
+  {
+    "id": "PRD-COMP",
+    "code": "PN-03",
+    "nom": "Pain complet",
+    "categorieId": "CAT-PAIN",
+    "unite": "pièce",
+    "prixVente": 2000,
+    "coutProduction": 1240
+  },
+  {
+    "id": "PRD-CROI",
+    "code": "VN-01",
+    "nom": "Croissant au beurre",
+    "categorieId": "CAT-VIEN",
+    "unite": "pièce",
+    "prixVente": 1500,
+    "coutProduction": 850
+  },
+  {
+    "id": "PRD-CHOC",
+    "code": "VN-02",
+    "nom": "Pain au chocolat",
+    "categorieId": "CAT-VIEN",
+    "unite": "pièce",
+    "prixVente": 1800,
+    "coutProduction": 1020
+  },
+  {
+    "id": "PRD-BRIO",
+    "code": "VN-03",
+    "nom": "Brioche tressée",
+    "categorieId": "CAT-VIEN",
+    "unite": "pièce",
+    "prixVente": 3500,
+    "coutProduction": 2050
+  },
+  {
+    "id": "PRD-BEIG",
+    "code": "PT-01",
+    "nom": "Beignet sucré",
+    "categorieId": "CAT-PATI",
+    "unite": "pièce",
+    "prixVente": 500,
+    "coutProduction": 280
+  },
+  {
+    "id": "PRD-CAKE",
+    "code": "PT-02",
+    "nom": "Cake vanille",
+    "categorieId": "CAT-PATI",
+    "unite": "pièce",
+    "prixVente": 5000,
+    "coutProduction": 3100
+  }
+]

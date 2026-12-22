@@ -1,0 +1,122 @@
+{
+  "produitsFinis": {
+    "MAG-1": {
+      "PRD-BAG": 420,
+      "PRD-ROND": 180,
+      "PRD-COMP": 95,
+      "PRD-CROI": 160,
+      "PRD-CHOC": 120,
+      "PRD-BRIO": 48,
+      "PRD-BEIG": 260,
+      "PRD-CAKE": 24
+    },
+    "GUI-1": {
+      "PRD-BAG": 145,
+      "PRD-ROND": 64,
+      "PRD-COMP": 30,
+      "PRD-CROI": 52,
+      "PRD-CHOC": 38,
+      "PRD-BRIO": 18,
+      "PRD-BEIG": 90,
+      "PRD-CAKE": 8
+    },
+    "GUI-2": {
+      "PRD-BAG": 110,
+      "PRD-ROND": 48,
+      "PRD-COMP": 22,
+      "PRD-CROI": 40,
+      "PRD-CHOC": 28,
+      "PRD-BRIO": 12,
+      "PRD-BEIG": 70,
+      "PRD-CAKE": 6
+    },
+    "GUI-3": {
+      "PRD-BAG": 180,
+      "PRD-ROND": 75,
+      "PRD-COMP": 18,
+      "PRD-CROI": 25,
+      "PRD-CHOC": 20,
+      "PRD-BRIO": 10,
+      "PRD-BEIG": 120,
+      "PRD-CAKE": 5
+    },
+    "GUI-4": {
+      "PRD-BAG": 95,
+      "PRD-ROND": 40,
+      "PRD-COMP": 28,
+      "PRD-CROI": 60,
+      "PRD-CHOC": 46,
+      "PRD-BRIO": 14,
+      "PRD-BEIG": 85,
+      "PRD-CAKE": 7
+    }
+  },
+  "matieresPremieres": {
+    "MAG-1": {
+      "MP-FAR": 640,
+      "MP-SUC": 118,
+      "MP-HUI": 68,
+      "MP-LEV": 14.5,
+      "MP-SEL": 42,
+      "MP-BEU": 29,
+      "MP-LAI": 18,
+      "MP-OEU": 340,
+      "MP-CHO": 11
+    }
+  },
+  "mouvementsMP": [
+    {
+      "id": "MVT-01",
+      "date": "2026-12-22",
+      "espaceId": "MAG-1",
+      "matiereId": "MP-FAR",
+      "type": "entree",
+      "quantite": 250,
+      "motif": "Réception commande farine T55 (5 sacs de 50kg)",
+      "auteur": "Kalala Tshisekedi"
+    },
+    {
+      "id": "MVT-02",
+      "date": "2026-12-22",
+      "espaceId": "MAG-1",
+      "matiereId": "MP-FAR",
+      "type": "sortie",
+      "quantite": 85,
+      "motif": "Sortie vers le Four Principal — Fournées du matin",
+      "auteur": "Kalala Tshisekedi"
+    },
+    {
+      "id": "MVT-03",
+      "date": "2026-12-22",
+      "espaceId": "MAG-1",
+      "matiereId": "MP-BEU",
+      "type": "sortie",
+      "quantite": 8.5,
+      "motif": "Sortie vers le Four Principal — Viennoiseries",
+      "auteur": "Kalala Tshisekedi"
+    },
+    {
+      "id": "MVT-04",
+      "date": "2026-12-21",
+      "espaceId": "MAG-1",
+      "matiereId": "MP-OEU",
+      "type": "entree",
+      "quantite": 300,
+      "motif": "Achat à crédit 10 plateaux d'œufs frais",
+      "auteur": "Kalala Tshisekedi"
+    }
+  ],
+  "corrections": [
+    {
+      "id": "COR-01",
+      "date": "2026-12-21",
+      "espaceId": "MAG-1",
+      "typeStock": "produit_fini",
+      "articleId": "PRD-BAG",
+      "quantiteDelta": -5,
+      "motif": "Recomptage fin de journée — baguettes déformées retirées",
+      "statut": "validee",
+      "validePar": "Kalala Tshisekedi"
+    }
+  ]
+}

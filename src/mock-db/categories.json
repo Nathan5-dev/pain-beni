@@ -1,0 +1,17 @@
+[
+  {
+    "id": "CAT-PAIN",
+    "nom": "Pains",
+    "description": "Pains quotidiens et pains spéciaux"
+  },
+  {
+    "id": "CAT-VIEN",
+    "nom": "Viennoiseries",
+    "description": "Croissants, pains au chocolat et brioches"
+  },
+  {
+    "id": "CAT-PATI",
+    "nom": "Pâtisseries",
+    "description": "Gâteaux, cakes et beignets sucrés"
+  }
+]

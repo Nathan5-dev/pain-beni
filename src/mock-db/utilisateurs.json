@@ -1,0 +1,101 @@
+[
+  {
+    "id": "USR-ADMIN",
+    "nom": "Mbuyi Kabongo",
+    "email": "admin@painbeni.cd",
+    "motDePasse": "demo123",
+    "telephone": "+243 812 340 100",
+    "role": "gestionnaire_principal",
+    "espaceId": null,
+    "statut": "actif",
+    "dateInscription": "2026-01-05"
+  },
+  {
+    "id": "USR-MAG-1",
+    "nom": "Kalala Tshisekedi",
+    "email": "magasin@painbeni.cd",
+    "motDePasse": "demo123",
+    "telephone": "+243 812 340 201",
+    "role": "magasinier",
+    "espaceId": "MAG-1",
+    "statut": "actif",
+    "dateInscription": "2026-01-06"
+  },
+  {
+    "id": "USR-FOUR-1",
+    "nom": "Ilunga Mukendi",
+    "email": "four@painbeni.cd",
+    "motDePasse": "demo123",
+    "telephone": "+243 812 340 301",
+    "role": "responsable_production",
+    "espaceId": "FOUR-1",
+    "statut": "actif",
+    "dateInscription": "2026-01-06"
+  },
+  {
+    "id": "USR-GUI-1",
+    "nom": "Chantal Bahati",
+    "email": "guichet1@painbeni.cd",
+    "motDePasse": "demo123",
+    "telephone": "+243 812 340 401",
+    "role": "guichetier",
+    "espaceId": "GUI-1",
+    "statut": "actif",
+    "dateInscription": "2026-01-10"
+  },
+  {
+    "id": "USR-GUI-2",
+    "nom": "Patrick Mutombo",
+    "email": "guichet2@painbeni.cd",
+    "motDePasse": "demo123",
+    "telephone": "+243 812 340 402",
+    "role": "guichetier",
+    "espaceId": "GUI-2",
+    "statut": "actif",
+    "dateInscription": "2026-01-14"
+  },
+  {
+    "id": "USR-GUI-3",
+    "nom": "Grâce Mwamba",
+    "email": "guichet3@painbeni.cd",
+    "motDePasse": "demo123",
+    "telephone": "+243 812 340 403",
+    "role": "guichetier",
+    "espaceId": "GUI-3",
+    "statut": "actif",
+    "dateInscription": "2026-02-02"
+  },
+  {
+    "id": "USR-GUI-4",
+    "nom": "Jonas Nsimba",
+    "email": "guichet4@painbeni.cd",
+    "motDePasse": "demo123",
+    "telephone": "+243 812 340 404",
+    "role": "guichetier",
+    "espaceId": "GUI-4",
+    "statut": "actif",
+    "dateInscription": "2026-02-15"
+  },
+  {
+    "id": "USR-PEND-1",
+    "nom": "Nadine Kanku",
+    "email": "nadine.kanku@painbeni.cd",
+    "motDePasse": "demo123",
+    "telephone": "+243 899 550 112",
+    "role": null,
+    "espaceId": null,
+    "statut": "en_attente",
+    "dateInscription": "2026-12-21"
+  },
+  {
+    "id": "USR-PEND-2",
+    "nom": "Samuel Kasongo",
+    "email": "samuel.kasongo@painbeni.cd",
+    "motDePasse": "demo123",
+    "telephone": "+243 899 550 184",
+    "role": null,
+    "espaceId": null,
+    "statut": "en_attente",
+    "dateInscription": "2026-12-22"
+  }
+]

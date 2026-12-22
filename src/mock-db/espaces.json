@@ -1,0 +1,56 @@
+[
+  {
+    "id": "FOUR-1",
+    "code": "FR-01",
+    "nom": "Four Principal",
+    "type": "four",
+    "adresse": "Site de production central — Zone Industrielle",
+    "dateCreation": "2026-01-05",
+    "actif": true
+  },
+  {
+    "id": "MAG-1",
+    "code": "MG-01",
+    "nom": "Magasin Central",
+    "type": "magasin",
+    "adresse": "Dépôt central — Avenue de la Boulangerie 14",
+    "dateCreation": "2026-01-05",
+    "actif": true
+  },
+  {
+    "id": "GUI-1",
+    "code": "GC-01",
+    "nom": "Guichet Centre-Ville",
+    "type": "guichet",
+    "adresse": "Boulevard Lumumba 42",
+    "dateCreation": "2026-01-08",
+    "actif": true
+  },
+  {
+    "id": "GUI-2",
+    "code": "GC-02",
+    "nom": "Guichet Gare",
+    "type": "guichet",
+    "adresse": "Place de la Gare 7",
+    "dateCreation": "2026-01-12",
+    "actif": true
+  },
+  {
+    "id": "GUI-3",
+    "code": "GC-03",
+    "nom": "Guichet Marché",
+    "type": "guichet",
+    "adresse": "Entrée Nord du Grand Marché",
+    "dateCreation": "2026-02-01",
+    "actif": true
+  },
+  {
+    "id": "GUI-4",
+    "code": "GC-04",
+    "nom": "Guichet Université",
+    "type": "guichet",
+    "adresse": "Avenue du Campus 18",
+    "dateCreation": "2026-02-14",
+    "actif": true
+  }
+]

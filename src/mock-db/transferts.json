@@ -1,0 +1,28 @@
+[
+  {
+    "id": "TRF-2026-001",
+    "date": "2026-12-22",
+    "sourceGuichetId": "GUI-3",
+    "destinationGuichetId": "GUI-1",
+    "produitId": "PRD-BAG",
+    "quantiteEnvoyee": 25,
+    "quantiteRecue": 25,
+    "statut": "recu",
+    "motif": "Réapprovisionnement exceptionnel suite à un pic client au Centre-Ville",
+    "envoyePar": "Grâce Mwamba",
+    "recuPar": "Chantal Bahati"
+  },
+  {
+    "id": "TRF-2026-002",
+    "date": "2026-12-22",
+    "sourceGuichetId": "GUI-4",
+    "destinationGuichetId": "GUI-2",
+    "produitId": "PRD-CROI",
+    "quantiteEnvoyee": 15,
+    "quantiteRecue": null,
+    "statut": "en_transit",
+    "motif": "Dépannage urgent croissant beurre — en cours d'acheminement",
+    "envoyePar": "Jonas Nsimba",
+    "recuPar": null
+  }
+]

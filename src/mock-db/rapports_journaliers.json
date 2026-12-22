@@ -1,0 +1,79 @@
+[
+  {
+    "id": "RAP-2026-001",
+    "date": "2026-12-21",
+    "guichetId": "GUI-1",
+    "guichetierNom": "Chantal Bahati",
+    "controleurNom": "Kalala Tshisekedi",
+    "stocks": [
+      { "produitId": "PRD-BAG", "stockInitial": 50, "recues": 160, "transfertsRecus": 20, "transfertsEffectues": 0, "vendues": 180, "abimes": 2, "stockFinal": 48 },
+      { "produitId": "PRD-CROI", "stockInitial": 10, "recues": 50, "transfertsRecus": 0, "transfertsEffectues": 0, "vendues": 48, "abimes": 0, "stockFinal": 12 }
+    ],
+    "ventes": [
+      { "produitId": "PRD-BAG", "quantiteVendue": 180, "prixUnitaire": 1000, "montant": 180000 },
+      { "produitId": "PRD-CROI", "quantiteVendue": 48, "prixUnitaire": 1500, "montant": 72000 }
+    ],
+    "finance": {
+      "fondsCaisseInitial": 20000,
+      "ventesComptant": 212000,
+      "encaissementsComplementaires": 40000,
+      "depensesAutorisees": 5000,
+      "remboursements": 0,
+      "montantReelDisponible": 265000,
+      "montantRemisCaisseCentrale": 245000,
+      "soldeRestant": 20000
+    },
+    "ecarts": {
+      "produitsManquants": "2 baguettes abîmées en rayon.",
+      "excedents": "Aucun",
+      "pertes": "2 000 FC",
+      "ecartTheoriqueEncaisse": -2000,
+      "observations": "Écart de 2 000 FC lié à une petite erreur de rendu monnaie vérifiée."
+    },
+    "signatures": {
+      "guichetier": { "signe": true, "nom": "Chantal Bahati", "date": "2026-12-21T19:30:00" },
+      "magasinier": { "signe": true, "nom": "Kalala Tshisekedi", "date": "2026-12-22T07:40:00" },
+      "gestionnaire": { "signe": false, "nom": null, "date": null }
+    },
+    "statut": "controle_magasinier"
+  },
+  {
+    "id": "RAP-2026-002",
+    "date": "2026-12-21",
+    "guichetId": "GUI-4",
+    "guichetierNom": "Jonas Nsimba",
+    "controleurNom": "Kalala Tshisekedi",
+    "stocks": [
+      { "produitId": "PRD-COMP", "stockInitial": 10, "recues": 35, "transfertsRecus": 0, "transfertsEffectues": 0, "vendues": 18, "abimes": 0, "stockFinal": 27 },
+      { "produitId": "PRD-BEIG", "stockInitial": 40, "recues": 100, "transfertsRecus": 0, "transfertsEffectues": 0, "vendues": 60, "abimes": 0, "stockFinal": 80 }
+    ],
+    "ventes": [
+      { "produitId": "PRD-COMP", "quantiteVendue": 18, "prixUnitaire": 2000, "montant": 36000 },
+      { "produitId": "PRD-BEIG", "quantiteVendue": 60, "prixUnitaire": 500, "montant": 30000 },
+      { "produitId": "PRD-CAKE", "quantiteVendue": 3, "prixUnitaire": 5000, "montant": 15000 }
+    ],
+    "finance": {
+      "fondsCaisseInitial": 15000,
+      "ventesComptant": 81000,
+      "encaissementsComplementaires": 0,
+      "depensesAutorisees": 0,
+      "remboursements": 0,
+      "montantReelDisponible": 96000,
+      "montantRemisCaisseCentrale": 81000,
+      "soldeRestant": 15000
+    },
+    "ecarts": {
+      "produitsManquants": "Aucun",
+      "excedents": "Aucun",
+      "pertes": "0 FC",
+      "ecartTheoriqueEncaisse": 0,
+      "observations": "Caisse parfaitement équilibrée."
+    },
+    "signatures": {
+      "guichetier": { "signe": true, "nom": "Jonas Nsimba", "date": "2026-12-21T19:15:00" },
+      "magasinier": { "signe": false, "nom": null, "date": null },
+      "gestionnaire": { "signe": false, "nom": null, "date": null }
+    },
+    "statut": "soumis"
+  }
+]

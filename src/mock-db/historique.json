@@ -1,0 +1,101 @@
+[
+  {
+    "id": "HIS-001",
+    "date": "2026-12-22T06:15:00",
+    "espaceId": "GUI-1",
+    "module": "Demandes (P2)",
+    "action": "Validation demande DEM-2026-001",
+    "details": "200 baguettes, 60 croissants, 50 pains ronds.",
+    "auteur": "Chantal Bahati"
+  },
+  {
+    "id": "HIS-002",
+    "date": "2026-12-22T07:50:00",
+    "espaceId": "GUI-1",
+    "module": "Réceptions (P4)",
+    "action": "Réception partielle EXP-2026-001",
+    "details": "115 baguettes reçues sur 120 expédiées (5 manquantes), 60 croissants reçus.",
+    "auteur": "Chantal Bahati"
+  },
+  {
+    "id": "HIS-003",
+    "date": "2026-12-20T06:35:00",
+    "espaceId": "GUI-1",
+    "module": "Demandes (P2)",
+    "action": "Annulation demande DEM-2026-005",
+    "details": "Erreur de saisie sur la quantité de cakes (40).",
+    "auteur": "Chantal Bahati"
+  },
+  {
+    "id": "HIS-004",
+    "date": "2026-12-22T05:30:00",
+    "espaceId": "FOUR-1",
+    "module": "Fournées (P3)",
+    "action": "Clôture fournée FRN-2026-011",
+    "details": "4 lots Baguette classique — 73,5 kg farine réellement consommés.",
+    "auteur": "Ilunga Mukendi"
+  },
+  {
+    "id": "HIS-005",
+    "date": "2026-12-22T08:20:00",
+    "espaceId": "FOUR-1",
+    "module": "Fournées (P3)",
+    "action": "Saisie fournée FRN-2026-013",
+    "details": "1 lot Pain au chocolat — en attente de saisie magasin.",
+    "auteur": "Ilunga Mukendi"
+  },
+  {
+    "id": "HIS-006",
+    "date": "2026-12-22T07:10:00",
+    "espaceId": "MAG-1",
+    "module": "Expéditions (P4)",
+    "action": "Expédition EXP-2026-002 vers Guichet Gare",
+    "details": "80 baguettes et 50 beignets sortis du dépôt (en transit).",
+    "auteur": "Kalala Tshisekedi"
+  },
+  {
+    "id": "HIS-007",
+    "date": "2026-12-22T07:40:00",
+    "espaceId": "MAG-1",
+    "module": "Rapports (P7)",
+    "action": "Contrôle et signature RAP-2026-001",
+    "details": "Rapport journalier du 21/12/2026 — Guichet Centre-Ville.",
+    "auteur": "Kalala Tshisekedi"
+  },
+  {
+    "id": "HIS-008",
+    "date": "2026-12-22T08:05:00",
+    "espaceId": "MAG-1",
+    "module": "Caisse (P8)",
+    "action": "Bon de sortie BS-0090",
+    "details": "Carburant triporteur livraisons matinales — 18 000 FC.",
+    "auteur": "Kalala Tshisekedi"
+  },
+  {
+    "id": "HIS-009",
+    "date": "2026-12-21T16:10:00",
+    "espaceId": "DIRECTION",
+    "module": "États de besoin (P15)",
+    "action": "Signature état de besoin EB-2026-003",
+    "details": "Réapprovisionnement sacs kraft et boîtes pâtissières (200 000 FC).",
+    "auteur": "Mbuyi Kabongo"
+  },
+  {
+    "id": "HIS-010",
+    "date": "2026-12-21T15:00:00",
+    "espaceId": "DIRECTION",
+    "module": "Approbations (P10)",
+    "action": "Approbation sortie exceptionnelle APP-2026-004",
+    "details": "Don 30 pains ronds à l'Orphelinat Saint-Joseph.",
+    "auteur": "Mbuyi Kabongo"
+  },
+  {
+    "id": "HIS-011",
+    "date": "2026-12-22T06:22:00",
+    "espaceId": "GUI-2",
+    "module": "Demandes (P2)",
+    "action": "Validation demande DEM-2026-002",
+    "details": "150 baguettes, 45 pains au chocolat, 100 beignets.",
+    "auteur": "Patrick Mutombo"
+  }
+]

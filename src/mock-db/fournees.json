@@ -1,0 +1,69 @@
+[
+  {
+    "id": "FRN-2026-011",
+    "date": "2026-12-22",
+    "heureDebut": "04:00",
+    "heureFin": "05:30",
+    "produitId": "PRD-BAG",
+    "recetteId": "REC-BAG",
+    "demandeRefs": ["DEM-2026-001", "DEM-2026-002"],
+    "nombreLots": 4,
+    "matieresConsommees": [
+      { "matiereId": "MP-FAR", "quantiteReelle": 73.5 },
+      { "matiereId": "MP-LEV", "quantiteReelle": 1.8 },
+      { "matiereId": "MP-SEL", "quantiteReelle": 1.4 },
+      { "matiereId": "MP-HUI", "quantiteReelle": 1.6 }
+    ],
+    "quantiteProduiteMagasin": 395,
+    "statut": "enregistree_magasin",
+    "responsableFour": "Ilunga Mukendi",
+    "saisiParMagasin": "Kalala Tshisekedi",
+    "notes": "Hydratation légèrement augmentée (+1,5 kg farine ajusté pour l'humidité ambiante)."
+  },
+  {
+    "id": "FRN-2026-012",
+    "date": "2026-12-22",
+    "heureDebut": "05:45",
+    "heureFin": "07:00",
+    "produitId": "PRD-CROI",
+    "recetteId": "REC-CROI",
+    "demandeRefs": ["DEM-2026-001"],
+    "nombreLots": 2,
+    "matieresConsommees": [
+      { "matiereId": "MP-FAR", "quantiteReelle": 16.2 },
+      { "matiereId": "MP-BEU", "quantiteReelle": 4.9 },
+      { "matiereId": "MP-SUC", "quantiteReelle": 2.4 },
+      { "matiereId": "MP-LEV", "quantiteReelle": 0.6 },
+      { "matiereId": "MP-LAI", "quantiteReelle": 1.2 },
+      { "matiereId": "MP-OEU", "quantiteReelle": 32 }
+    ],
+    "quantiteProduiteMagasin": 158,
+    "statut": "enregistree_magasin",
+    "responsableFour": "Ilunga Mukendi",
+    "saisiParMagasin": "Kalala Tshisekedi",
+    "notes": "Feuilletage régulier, cuisson homogène."
+  },
+  {
+    "id": "FRN-2026-013",
+    "date": "2026-12-22",
+    "heureDebut": "07:15",
+    "heureFin": "08:20",
+    "produitId": "PRD-CHOC",
+    "recetteId": "REC-CHOC",
+    "demandeRefs": ["DEM-2026-002"],
+    "nombreLots": 1,
+    "matieresConsommees": [
+      { "matiereId": "MP-FAR", "quantiteReelle": 6.5 },
+      { "matiereId": "MP-BEU", "quantiteReelle": 1.9 },
+      { "matiereId": "MP-CHO", "quantiteReelle": 1.25 },
+      { "matiereId": "MP-SUC", "quantiteReelle": 1.0 },
+      { "matiereId": "MP-LEV", "quantiteReelle": 0.25 },
+      { "matiereId": "MP-OEU", "quantiteReelle": 12 }
+    ],
+    "quantiteProduiteMagasin": null,
+    "statut": "en_attente_magasin",
+    "responsableFour": "Ilunga Mukendi",
+    "saisiParMagasin": null,
+    "notes": "Fournée terminée au four — en attente de saisie de la quantité produite par le magasinier."
+  }
+]

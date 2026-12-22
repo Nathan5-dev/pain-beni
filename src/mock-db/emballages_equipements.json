@@ -1,0 +1,94 @@
+{
+  "emballages": [
+    {
+      "id": "EMB-01",
+      "designation": "Sacs papier kraft baguette",
+      "unite": "paquet (100u)",
+      "stockDepart": 42,
+      "recues": 20,
+      "utiliseesOuPerdues": 14,
+      "stockRestant": 48,
+      "quantiteACommander": 10
+    },
+    {
+      "id": "EMB-02",
+      "designation": "Boîtes pâtissières carton",
+      "unite": "pièce",
+      "stockDepart": 180,
+      "recues": 50,
+      "utiliseesOuPerdues": 62,
+      "stockRestant": 168,
+      "quantiteACommander": 100
+    },
+    {
+      "id": "EMB-03",
+      "designation": "Sachets alimentaires transparents",
+      "unite": "rouleau",
+      "stockDepart": 18,
+      "recues": 0,
+      "utiliseesOuPerdues": 6,
+      "stockRestant": 12,
+      "quantiteACommander": 12
+    },
+    {
+      "id": "EMB-04",
+      "designation": "Gants jetables hygiène",
+      "unite": "boîte",
+      "stockDepart": 10,
+      "recues": 5,
+      "utiliseesOuPerdues": 4,
+      "stockRestant": 11,
+      "quantiteACommander": 0
+    }
+  ],
+  "equipements": [
+    {
+      "id": "EQP-01",
+      "designation": "Four rotatif à gaz 16 niveaux",
+      "emplacement": "Four Principal",
+      "quantite": 1,
+      "etat": "en_service",
+      "intervention": "Révision brûleur prévue en janvier 2027"
+    },
+    {
+      "id": "EQP-02",
+      "designation": "Pétrin spiral 80 kg",
+      "emplacement": "Four Principal",
+      "quantite": 2,
+      "etat": "en_service",
+      "intervention": "Ras"
+    },
+    {
+      "id": "EQP-03",
+      "designation": "Laminoir à pâte feuilletée",
+      "emplacement": "Four Principal",
+      "quantite": 1,
+      "etat": "a_reparer",
+      "intervention": "Courroie de tapis usée — remplacement urgent"
+    },
+    {
+      "id": "EQP-04",
+      "designation": "Chambre de pousse contrôlée",
+      "emplacement": "Four Principal",
+      "quantite": 1,
+      "etat": "en_service",
+      "intervention": "Vérification thermostat mensuelle"
+    },
+    {
+      "id": "EQP-05",
+      "designation": "Balance électronique 30 kg",
+      "emplacement": "Magasin Central",
+      "quantite": 2,
+      "etat": "en_service",
+      "intervention": "Ras"
+    },
+    {
+      "id": "EQP-06",
+      "designation": "Trancheuse à pain automatique",
+      "emplacement": "Guichet Centre-Ville",
+      "quantite": 1,
+      "etat": "hors_service",
+      "intervention": "Moteur grillé — devis réparation soumis"
+    }
+  ]
+}

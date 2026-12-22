@@ -1,0 +1,74 @@
+[
+  {
+    "id": "MP-FAR",
+    "code": "MP-01",
+    "nom": "Farine de blé T55",
+    "unite": "kg",
+    "coutUnitaire": 2800,
+    "seuilAlerte": 150
+  },
+  {
+    "id": "MP-SUC",
+    "code": "MP-02",
+    "nom": "Sucre blanc fin",
+    "unite": "kg",
+    "coutUnitaire": 3500,
+    "seuilAlerte": 40
+  },
+  {
+    "id": "MP-HUI",
+    "code": "MP-03",
+    "nom": "Huile végétale",
+    "unite": "L",
+    "coutUnitaire": 5200,
+    "seuilAlerte": 25
+  },
+  {
+    "id": "MP-LEV",
+    "code": "MP-04",
+    "nom": "Levure boulangère sèche",
+    "unite": "kg",
+    "coutUnitaire": 18000,
+    "seuilAlerte": 8
+  },
+  {
+    "id": "MP-SEL",
+    "code": "MP-05",
+    "nom": "Sel raffiné",
+    "unite": "kg",
+    "coutUnitaire": 1800,
+    "seuilAlerte": 15
+  },
+  {
+    "id": "MP-BEU",
+    "code": "MP-06",
+    "nom": "Beurre de tourage",
+    "unite": "kg",
+    "coutUnitaire": 16500,
+    "seuilAlerte": 15
+  },
+  {
+    "id": "MP-LAI",
+    "code": "MP-07",
+    "nom": "Lait en poudre",
+    "unite": "kg",
+    "coutUnitaire": 14000,
+    "seuilAlerte": 10
+  },
+  {
+    "id": "MP-OEU",
+    "code": "MP-08",
+    "nom": "Œufs frais",
+    "unite": "pièce",
+    "coutUnitaire": 500,
+    "seuilAlerte": 120
+  },
+  {
+    "id": "MP-CHO",
+    "code": "MP-09",
+    "nom": "Bâtons de chocolat",
+    "unite": "kg",
+    "coutUnitaire": 24000,
+    "seuilAlerte": 5
+  }
+]

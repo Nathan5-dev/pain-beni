@@ -1,0 +1,94 @@
+[
+  {
+    "id": "REC-BAG",
+    "produitId": "PRD-BAG",
+    "nom": "Recette Baguette classique (lot de 100 pièces)",
+    "rendement": 100,
+    "tempsCuissonMin": 24,
+    "temperatureC": 235,
+    "ingredients": [
+      { "matiereId": "MP-FAR", "quantite": 18 },
+      { "matiereId": "MP-LEV", "quantite": 0.45 },
+      { "matiereId": "MP-SEL", "quantite": 0.35 },
+      { "matiereId": "MP-HUI", "quantite": 0.4 }
+    ]
+  },
+  {
+    "id": "REC-ROND",
+    "produitId": "PRD-ROND",
+    "nom": "Recette Pain rond 500g (lot de 60 pièces)",
+    "rendement": 60,
+    "tempsCuissonMin": 30,
+    "temperatureC": 225,
+    "ingredients": [
+      { "matiereId": "MP-FAR", "quantite": 19 },
+      { "matiereId": "MP-LEV", "quantite": 0.5 },
+      { "matiereId": "MP-SEL", "quantite": 0.38 },
+      { "matiereId": "MP-SUC", "quantite": 0.6 },
+      { "matiereId": "MP-HUI", "quantite": 0.5 }
+    ]
+  },
+  {
+    "id": "REC-COMP",
+    "produitId": "PRD-COMP",
+    "nom": "Recette Pain complet (lot de 40 pièces)",
+    "rendement": 40,
+    "tempsCuissonMin": 32,
+    "temperatureC": 220,
+    "ingredients": [
+      { "matiereId": "MP-FAR", "quantite": 14 },
+      { "matiereId": "MP-LEV", "quantite": 0.4 },
+      { "matiereId": "MP-SEL", "quantite": 0.3 },
+      { "matiereId": "MP-SUC", "quantite": 0.5 },
+      { "matiereId": "MP-HUI", "quantite": 0.6 }
+    ]
+  },
+  {
+    "id": "REC-CROI",
+    "produitId": "PRD-CROI",
+    "nom": "Recette Croissant au beurre (lot de 80 pièces)",
+    "rendement": 80,
+    "tempsCuissonMin": 18,
+    "temperatureC": 200,
+    "ingredients": [
+      { "matiereId": "MP-FAR", "quantite": 8 },
+      { "matiereId": "MP-BEU", "quantite": 2.4 },
+      { "matiereId": "MP-SUC", "quantite": 1.2 },
+      { "matiereId": "MP-LEV", "quantite": 0.3 },
+      { "matiereId": "MP-LAI", "quantite": 0.6 },
+      { "matiereId": "MP-OEU", "quantite": 16 }
+    ]
+  },
+  {
+    "id": "REC-CHOC",
+    "produitId": "PRD-CHOC",
+    "nom": "Recette Pain au chocolat (lot de 60 pièces)",
+    "rendement": 60,
+    "tempsCuissonMin": 18,
+    "temperatureC": 200,
+    "ingredients": [
+      { "matiereId": "MP-FAR", "quantite": 6.5 },
+      { "matiereId": "MP-BEU", "quantite": 1.9 },
+      { "matiereId": "MP-CHO", "quantite": 1.2 },
+      { "matiereId": "MP-SUC", "quantite": 1.0 },
+      { "matiereId": "MP-LEV", "quantite": 0.25 },
+      { "matiereId": "MP-OEU", "quantite": 12 }
+    ]
+  },
+  {
+    "id": "REC-BRIO",
+    "produitId": "PRD-BRIO",
+    "nom": "Recette Brioche tressée (lot de 30 pièces)",
+    "rendement": 30,
+    "tempsCuissonMin": 26,
+    "temperatureC": 185,
+    "ingredients": [
+      { "matiereId": "MP-FAR", "quantite": 7.5 },
+      { "matiereId": "MP-BEU", "quantite": 1.8 },
+      { "matiereId": "MP-SUC", "quantite": 1.6 },
+      { "matiereId": "MP-LAI", "quantite": 0.8 },
+      { "matiereId": "MP-OEU", "quantite": 30 },
+      { "matiereId": "MP-LEV", "quantite": 0.35 }
+    ]
+  }
+]

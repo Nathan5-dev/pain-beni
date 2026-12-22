@@ -1,0 +1,6 @@
+{
+  "name": "PainBeni",
+  "description": "Logiciel de gestion multi-guichets pour boulangerie : demandes, production au four, stocks et expéditions, ventes, caisse, inventaires et approbations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
